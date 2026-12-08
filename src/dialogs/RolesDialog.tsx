@@ -42,7 +42,7 @@ export function RolesDialog({
             </Field>
             <p>{transcript.text.slice(t.start, t.end)}</p>
             {project.quotes.some(q => q.turnId === t.id) && (
-              <small>Coded participant evidence · remove its quotes before changing this role.</small>
+              <small>Remove this participant’s saved quotes before changing their role.</small>
             )}
           </div>
         ))}

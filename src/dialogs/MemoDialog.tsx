@@ -79,26 +79,10 @@ export function MemoDialog({
         }}
       >
         <Field label="Memo title">
-          <input
-            disabled={busy}
-            autoFocus
-            data-autofocus
-            maxLength={120}
-            required
-            value={title}
-            onChange={e => setTitle(e.target.value)}
-            placeholder="A question or thought to return to"
-          />
+          <input disabled={busy} autoFocus data-autofocus maxLength={120} required value={title} onChange={e => setTitle(e.target.value)} />
         </Field>
         <Field label="Your words">
-          <textarea
-            disabled={busy}
-            rows={10}
-            maxLength={100_000}
-            value={body}
-            onChange={e => setBody(e.target.value)}
-            placeholder="Write what you are noticing, wondering, or deciding…"
-          />
+          <textarea disabled={busy} rows={10} maxLength={100_000} value={body} onChange={e => setBody(e.target.value)} />
         </Field>
         {memo !== 'new' && !!memo.quoteIds.length && (
           <details>

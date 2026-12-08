@@ -30,13 +30,8 @@ export function SealHello({ start }: { start: () => void }) {
     );
   return (
     <section className={`seal-hello${leaving ? ' leaving' : ''}`} aria-label="Tour guide">
-      <div className="seal seal-hello-figure" aria-hidden="true">
-        <span className="seal-art" />
-      </div>
       <div className="seal-hello-bubble">
-        <p>
-          <strong>Hi, I’m Ceal!</strong> I’ll show you how to file a quote from a practice interview.
-        </p>
+        <p>Try filing a quote from a fictional interview.</p>
         <div className="seal-hello-actions">
           <button
             className="text-button"

@@ -260,7 +260,6 @@ function Comparison({ project: p, change, jump }: { project: Project; change: Ch
       <div className="bench-heading">
         <div>
           <h2>Compare quotes</h2>
-          <p>Notice similarities, differences, or something that complicates your first reading.</p>
         </div>
         <button className="primary" disabled={!a || !b || a.id === b.id} onClick={() => setWriting(true)}>
           Write comparison memo
@@ -294,10 +293,7 @@ function Comparison({ project: p, change, jump }: { project: Project; change: Ch
         ))}
       </div>
       {a && b && a.id === b.id && <p className="method-note">Choose two different quotes to write a comparison memo.</p>}
-      <p className="small muted">
-        A comparison is a prompt for your thinking. It does not establish a finding. Saved notes appear in Your memos with links to both
-        passages.
-      </p>
+      <p className="small muted">Your comparison appears in Memos with links to both passages.</p>
       {writing && a && b && <ComparisonEditor projectId={p.id} quoteIds={[a.id, b.id]} change={change} close={() => setWriting(false)} />}
     </>
   );
@@ -364,14 +360,7 @@ function ComparisonEditor({
           <input disabled={busy} required maxLength={120} data-autofocus value={title} onChange={e => setTitle(e.target.value)} />
         </Field>
         <Field label="Your comparison">
-          <textarea
-            disabled={busy}
-            rows={8}
-            maxLength={100_000}
-            value={body}
-            onChange={e => setBody(e.target.value)}
-            placeholder="What do you notice when you read these passages together? What might you need to revisit?"
-          />
+          <textarea disabled={busy} rows={8} maxLength={100_000} value={body} onChange={e => setBody(e.target.value)} />
         </Field>
         <DraftStatus draft={draft} />
         <ErrorBox error={error} />
@@ -479,8 +468,8 @@ function GroupEditor({
         </Field>
         <Field label="How are you using this?">
           <select disabled={busy} value={kind} onChange={e => setKind(e.target.value as ThemeGroup['kind'])}>
-            <option value="group">Code group · organize labels</option>
-            <option value="theme">Working theme · explore an interpretation</option>
+            <option value="group">Code group</option>
+            <option value="theme">Working theme</option>
           </select>
         </Field>
         <Field label="Your working note">
@@ -505,7 +494,7 @@ function GroupEditor({
           {!p.codes.length && <p>Create a code first to link it here.</p>}
         </fieldset>
         <fieldset className="link-picker">
-          <legend>Exact quote links · choose these yourself</legend>
+          <legend>Link quotes</legend>
           <input
             disabled={busy}
             type="search"

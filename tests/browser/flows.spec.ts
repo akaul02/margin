@@ -538,7 +538,7 @@ test('Ceal says hello once on a first visit and can start the tour', async ({ pa
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const hello = page.getByRole('region', { name: 'Tour guide' });
-  await expect(hello).toContainText('Hi, I’m Ceal!');
+  await expect(hello).toContainText('Try filing a quote from a fictional interview.');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await hello.getByRole('button', { name: 'No thanks' }).click();
   await expect(hello).toHaveCount(0);

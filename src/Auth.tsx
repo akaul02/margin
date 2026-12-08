@@ -232,6 +232,7 @@ function AuthHeader() {
   return (
     <header className="app-header">
       <span className="brand">
+        <span className="brand-seal seal-art" aria-hidden="true" />
         <span className="brand-name">Margin</span>
       </span>
     </header>

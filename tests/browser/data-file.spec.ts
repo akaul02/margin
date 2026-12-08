@@ -44,7 +44,7 @@ async function importProject(page: Page, p: Project) {
 
 test('without the key, a browser cannot open the data file', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Your saved work is protected.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your saved work is protected' })).toBeVisible();
   await expect(page.getByRole('alert')).toContainText("This browser doesn't have Margin's key yet");
   expect(savedProjects()).toEqual([]);
 });

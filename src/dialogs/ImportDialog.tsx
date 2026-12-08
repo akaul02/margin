@@ -59,13 +59,13 @@ export function ImportDialog({
           {project.synthetic && (
             <label className="synthetic-confirm">
               <input disabled={busy} type="checkbox" required />
-              <span>This is fictional practice text. I will keep real research in a separate project.</span>
+              <span>This is fictional practice text.</span>
             </label>
           )}
           <label className="file-drop">
             <FileText size={24} />
             <strong>Choose a text file</strong>
-            <span>Plain text (.txt) · up to 2 MB</span>
+            <span>Plain text (.txt), up to 2 MB</span>
             <input
               disabled={busy}
               aria-label="Choose transcript text file"
@@ -116,7 +116,7 @@ export function ImportDialog({
           >
             <select disabled={busy} value={format} onChange={e => setFormat(e.target.value)}>
               <option value="labels">Speaker labels (Speaker: words)</option>
-              <option value="lines">One turn per non-empty line · keep all words</option>
+              <option value="lines">One turn per non-empty line (keeps all words)</option>
             </select>
           </Field>
           <ErrorBox error={localError || error} />

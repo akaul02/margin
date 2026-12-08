@@ -19,7 +19,6 @@ import {
   Quote as QuoteIcon,
   Search,
   Settings2,
-  StickyNote,
   Trash2,
   Undo2,
   X,
@@ -846,7 +845,7 @@ export default function App() {
     return (
       <main className="loading">
         <LockKeyhole size={36} />
-        <h1>Your saved work is protected.</h1>
+        <h1>Your saved work is protected</h1>
         <p>Margin could not open local storage. Nothing has been overwritten.</p>
         <ErrorBox error={loadError} />
         <div className="button-row">
@@ -892,6 +891,7 @@ export default function App() {
           aria-label="Margin home"
           title="Home: all projects"
         >
+          <span className="brand-seal seal-art" aria-hidden="true" />
           <span className="brand-name">Margin</span>
         </a>
         <nav className="view-nav top-nav" aria-label="Workspace views">
@@ -1566,11 +1566,7 @@ export default function App() {
                     </button>
                   ))}
                 </div>
-                {!project.memos.length && (
-                  <Empty icon={<StickyNote size={28} />} title="No memos yet">
-                    <p>Write down what you notice, questions, and decisions.</p>
-                  </Empty>
-                )}
+                {!project.memos.length && <p className="muted">No memos yet.</p>}
               </>
             )}
             {view === 'workbench' && <Workbench key={project.id} project={project} change={change} editCode={setCodeDialog} jump={jump} />}
@@ -1730,7 +1726,7 @@ export default function App() {
               <FolderOpen size={23} />
               <span>
                 <strong>Project backup</strong>
-                <small>Lossless JSON · originals, roles, quote cards, board groups, notes, code guidance & memos</small>
+                <small>A JSON file you can open in Margin to restore the whole project.</small>
               </span>
               <ArrowDownToLine size={19} />
             </button>
@@ -1738,7 +1734,7 @@ export default function App() {
               <QuoteIcon size={23} />
               <span>
                 <strong>Quotes & codes</strong>
-                <small>CSV · one row per quote–code pair, with source context</small>
+                <small>CSV with one row per quote and assigned code, including the surrounding passage.</small>
               </span>
               <ArrowDownToLine size={19} />
             </button>
@@ -1746,7 +1742,7 @@ export default function App() {
               <Highlighter size={23} />
               <span>
                 <strong>Codebook</strong>
-                <small>CSV · definitions, inclusion / exclusion, example IDs & counts</small>
+                <small>CSV with code definitions and rules for using each code. Includes example IDs and counts.</small>
               </span>
               <ArrowDownToLine size={19} />
             </button>
@@ -1754,7 +1750,7 @@ export default function App() {
               <GitBranch size={23} />
               <span>
                 <strong>Themes</strong>
-                <small>CSV · your interpretations with code and quote reference IDs</small>
+                <small>CSV with each theme and the IDs of its linked codes and quotes.</small>
               </span>
               <ArrowDownToLine size={19} />
             </button>

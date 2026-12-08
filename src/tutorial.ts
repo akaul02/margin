@@ -13,7 +13,7 @@ export const tutorialSteps: Step[] = [
   // The core loop, hands-on: each step moves on by itself once it is done.
   {
     element: '[data-nav="read"]',
-    title: 'Hi, I’m Ceal!',
+    title: 'Open the practice interview',
     text: 'Let’s sort a practice interview together. Click Transcripts.',
     done: s => s.view === 'read',
   },
@@ -51,7 +51,7 @@ export const tutorialSteps: Step[] = [
     // The whole column, so the note being written stays clickable under the spotlight.
     element: () => document.querySelector('.add-note')?.closest('.board-group') ?? document.body,
     title: 'Add your own thoughts',
-    text: 'Click Add note, write an idea, and press Enter.',
+    text: 'Choose Add note. Press Enter to save what you write.',
     done: s => s.notes > 0,
   },
   // A quick look at everything else.
