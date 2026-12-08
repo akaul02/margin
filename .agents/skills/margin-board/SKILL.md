@@ -11,7 +11,7 @@ Opening Margin locally keeps the project on the device, but a browser assistant 
 
 ## Show the interface
 
-If asked to demonstrate Margin, use a fresh browser profile at [the public demo](https://akaul02.github.io/margin/) or an already-open fictional project the researcher has identified. On a fresh visit, choose **Try the synthetic demo**. This creates a practice project named **Everyday places**. Starting it again creates another copy. If the user requests no writes at all, use an existing fictional project or show the board figure in the README.
+If asked to demonstrate Margin, use a fresh browser profile at [the public demo](https://akaul02.github.io/margin/) or an already-open fictional project the researcher has identified. On a fresh visit, choose **Try a practice interview**. This creates a practice project named **Everyday places**. Starting it again creates another copy. If the user requests no writes at all, use an existing fictional project or show the board figure in the README.
 
 1. Choose **Skip tutorial** if the guided exercise appears. Open **Transcripts**, then **A visit to the neighborhood library**. Show the participant's answer about the evening bus. **Show context turns** includes the interviewer's question.
 2. In that answer, open **Select passage**. Point out **Participant passage**, where the researcher can select just the words they want. Close the dialog without filing anything.

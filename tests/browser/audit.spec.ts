@@ -82,7 +82,7 @@ test('shared transcript submission locks its editor until the exact submitted so
 
 test('damaged writing drafts cannot hide healthy writing and remain downloadable unchanged', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Try the synthetic demo' }).click();
+  await page.getByRole('button', { name: 'Try a practice interview' }).click();
   await page.getByRole('button', { name: 'Skip tutorial' }).click();
   const originals = await page.evaluate(async () => {
     const projectId = await new Promise<string>(resolve => {

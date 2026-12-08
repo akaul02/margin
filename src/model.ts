@@ -744,39 +744,48 @@ export function moveBoardNote(p: Project, noteId: string, groupId: string | null
     target.updatedAt = now();
   }
 }
-export function boardCSV(p: Project) {
-  const rows = [
-    [
-      'quote_id',
-      'group_id',
-      'group_name',
-      'source_id',
-      'source_name',
-      'speaker',
-      'start_utf16',
-      'end_utf16_exclusive',
-      'exact_quote',
-      'comment_count',
-      'synthetic',
-    ],
-    ...p.quotes.map(q => {
-      const group = p.boardGroups.find(g => g.quoteIds.includes(q.id));
-      const t = p.transcripts.find(t => t.id === q.transcriptId)!;
-      return [
-        q.id,
-        group?.id ?? '',
-        group?.title ?? 'Ungrouped',
-        t.id,
-        t.name,
-        t.turns.find(t => t.id === q.turnId)!.label,
-        q.start,
-        q.end,
-        q.text,
-        p.comments.filter(c => c.quoteId === q.id).length,
-        p.synthetic,
-      ];
-    }),
+export function boardCSV(p: Project, format: 'detailed' | 'spreadsheet' = 'detailed') {
+  const detailed = format === 'detailed';
+  const rows: unknown[][] = [
+    detailed
+      ? [
+          'quote_id',
+          'group_id',
+          'group_name',
+          'source_id',
+          'source_name',
+          'speaker',
+          'start_utf16',
+          'end_utf16_exclusive',
+          'exact_quote',
+          'comment_count',
+          'synthetic',
+        ]
+      : ['Quote', 'Group', 'Speaker', 'Interview'],
   ];
+  for (const q of p.quotes) {
+    const group = p.boardGroups.find(g => g.quoteIds.includes(q.id));
+    const transcript = p.transcripts.find(t => t.id === q.transcriptId)!;
+    const speaker = transcript.turns.find(turn => turn.id === q.turnId)!.label;
+    const groupName = group?.title ?? 'Ungrouped';
+    rows.push(
+      detailed
+        ? [
+            q.id,
+            group?.id ?? '',
+            groupName,
+            transcript.id,
+            transcript.name,
+            speaker,
+            q.start,
+            q.end,
+            q.text,
+            p.comments.filter(c => c.quoteId === q.id).length,
+            p.synthetic,
+          ]
+        : [q.text, groupName, speaker, transcript.name],
+    );
+  }
   return '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
 }
 export function commentsCSV(p: Project) {

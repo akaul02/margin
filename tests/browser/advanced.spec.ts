@@ -184,17 +184,32 @@ test('coding map scopes speakers by source and resolves each count to exact evid
   await importFixture(page);
   await bench(page, 'Coding map');
   await expect(page.locator('.coding-matrix tbody tr')).toHaveCount(2);
-  await expect(page.locator('.method-note')).toContainText('not importance or representativeness');
+  const details = page.locator('details').filter({ hasText: 'How quotes are counted' });
+  await expect(details).not.toHaveAttribute('open', '');
+  await details.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(details.getByText(/Overlapping passages count separately/)).toBeVisible();
+  await page.keyboard.press('Enter');
   await page.locator('.coding-matrix td .has-quotes').first().click();
   await expect(page.getByRole('dialog').locator('.evidence')).toHaveCount(1);
   await page.getByRole('button', { name: 'Close dialog' }).click();
   await page.locator('.coding-matrix td button').filter({ hasText: /^0$/ }).first().click();
-  await expect(page.getByRole('dialog')).toContainText('No saved quotes carry');
+  await expect(page.getByRole('dialog')).toContainText('No quotes from this speaker');
   await page.getByRole('button', { name: 'Close dialog' }).click();
   await page.screenshot({ path: 'screenshots/12-coding-map-desktop.png', fullPage: true });
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export map' }).click()]);
   expect(await readFile((await dl.path())!, 'utf8')).toContain('speaker_label_in_source');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('a map without codes offers to create the first code', async ({ page }) => {
+  await importFixture(page, demoProject());
+  await bench(page, 'Coding map');
+  await expect(page.getByRole('table')).toHaveCount(0);
+  await page.getByRole('button', { name: 'New code', exact: true }).click();
+  await page.getByLabel('Code name', { exact: true }).fill('Travel');
+  await page.getByRole('button', { name: 'Create code', exact: true }).click();
+  await expect(page.getByRole('columnheader', { name: 'Travel' })).toBeVisible();
 });
 
 test('v1 migration is nonmutating until save, atomic on failure, and preserves downloadable original', async ({ page }) => {

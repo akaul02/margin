@@ -12,7 +12,7 @@ These fictional interviews show how a card keeps its link to the surrounding con
 
 Import a plain-text transcript and confirm who is speaking. In **Transcripts**, highlight part of a participant’s answer and choose a group. Use **Ungrouped** when you want to decide later. Interviewer questions stay in view for context.
 
-On the **Board**, move a card as your reading changes. Open **Source & notes** to see what came before or after the quote, or to leave a signed note for a collaborator. You can also leave a sticky note in a group, write a memo across groups, or keep a codebook in **Codes**. **Export** downloads a project backup or CSVs of your analysis.
+On the **Board**, move a card as your reading changes. Open **Source & notes** to see what came before or after the quote, or to leave a signed note for a collaborator. You can also leave a sticky note in a group, write a memo across groups, or keep a codebook in **Codes**. **Export → Board CSV** downloads one row per quote with its group, speaker and interview. **Detailed board export** includes the IDs and character offsets for matching quotes back to source files.
 
 ## Use your own browser assistant
 

@@ -33,6 +33,7 @@ import {
   assignQuote,
   turnRoleLabel,
   moveCard,
+  boardCSV,
   codeCSV,
   copy,
   download,
@@ -59,7 +60,6 @@ import {
 import { ErrorBox, Empty, Dialog, CodeDot } from './ui';
 import { Workbench, HistoryPanel } from './Workbench';
 import { useTutorial } from './tutorial';
-import { markGreeted, SealHello } from './SealHello';
 import { DisplayMenu, useDisplay } from './Display';
 import { SharedError, type SharedRoom } from './collaboration';
 import { applyOperation, assertImmutableSources, diffProject, inverseOperation, equal, type Operation } from '../shared/operations.mjs';
@@ -148,6 +148,7 @@ export default function App() {
   const [filed, setFiled] = useState('');
   const [deleting, setDeleting] = useState<Project | null>(null);
   const [tutorial, setTutorial] = useState(false);
+  const [practiceQuoteId, setPracticeQuoteId] = useState('');
   const [renaming, setRenaming] = useState<{ kind: 'project' | 'transcript'; id: string; name: string } | null>(null);
   const [deletingTranscript, setDeletingTranscript] = useState<Transcript | null>(null);
   const display = useDisplay();
@@ -165,21 +166,32 @@ export default function App() {
   }, [onHome, hosted, services.collaboration]);
   const transcript = project?.transcripts.find(t => t.id === transcriptId) ?? project?.transcripts[0];
   const tips = useTips(project, view);
-  useTutorial(
-    tutorial && !!project?.synthetic,
-    {
-      view,
-      selection: !!selection,
-      quotes: project?.quotes.length ?? 0,
-      groups: project?.boardGroups.length ?? 0,
-      grouped: project?.boardGroups.filter(g => g.quoteIds.length).length ?? 0,
-      notes: project?.boardNotes.length ?? 0,
+  useTutorial(tutorial && !!project?.synthetic, {
+    view,
+    selected: !!selection,
+    filed: !!filed && !!practiceQuoteId,
+    groups: project?.boardGroups.length ?? 0,
+    quoteId: practiceQuoteId,
+    grouped: project?.boardGroups.some(group => group.quoteIds.includes(practiceQuoteId)) ?? false,
+    openInterview: () => navigate('read'),
+    selectSentence: () => {
+      const turn = transcript?.turns.find(t => t.role === 'participant');
+      if (!transcript || !turn) {
+        setTutorial(false);
+        setError('This interview needs a participant passage before you can practice filing a quote.');
+        return;
+      }
+      const words = transcript.text.slice(turn.start, turn.end);
+      const text = words.match(/^[^.!?]*[.!?]/)?.[0] || words;
+      pick({ transcriptId: transcript.id, turnId: turn.id, start: turn.start, end: turn.start + text.length, text });
     },
-    () => setTutorial(false),
-  );
+    file: () => void fileSelection(null),
+    openBoard: () => navigate('board'),
+    newGroup: () => setGroupDialog(true),
+    end: () => setTutorial(false),
+  });
   async function startDemo() {
     setModal(null);
-    markGreeted();
     if (await openProject(demoProject(), true)) setTutorial(true);
   }
   const keys = project ? groupKeys(project.id, project.boardGroups) : {};
@@ -774,15 +786,18 @@ export default function App() {
   async function fileSelection(groupId: string | null) {
     if (!selection || !project || saving) return;
     const s = selection;
+    let quoteId = '';
     const title = groupId ? (project.boardGroups.find(g => g.id === groupId)?.title ?? 'its group') : 'Ungrouped';
     if (
       await change(p => {
         const q = saveQuoteCard(p, s.transcriptId, s.turnId, s.start, s.end, s.text);
+        quoteId = q.id;
         moveCard(p, q.id, groupId);
       }, `Quote card added to ${title}.`)
     ) {
       setSelection(null);
       setSelectedCodes([]);
+      if (tutorial) setPracticeQuoteId(quoteId);
       setFiled(title);
       window.getSelection()?.removeAllRanges();
     }
@@ -991,6 +1006,34 @@ export default function App() {
           <div className="welcome-copy">
             <h1>Interview projects</h1>
             <p>Highlight a passage in an interview to put it on the board. Each quote links back to the conversation it came from.</p>
+            <div className="button-row">
+              <button className="primary" onClick={() => setModal('new')}>
+                <Plus size={18} />
+                Start a project
+              </button>
+              <button onClick={() => void startDemo()}>Try a practice interview</button>
+            </div>
+            <div className="home-storage">
+              <div className="home-file-actions">
+                <button className="text-button" onClick={() => setModal('restore')}>
+                  <FolderOpen size={16} />
+                  Open a project backup
+                </button>
+                {(hosted || localSharing) && (
+                  <button className="text-button" onClick={() => setModal('join')}>
+                    <MessageSquare size={16} />
+                    {hosted ? 'Open a shared board' : 'Join a local board'}
+                  </button>
+                )}
+              </div>
+              <p>
+                {hosted
+                  ? 'Projects start in this browser. You can invite others when you share a board.'
+                  : savedTo.kind === 'file'
+                    ? 'Projects save to a file on this computer.'
+                    : 'Projects save in this browser. Back up your work before clearing site data.'}
+              </p>
+            </div>
             {workspace.projects.length > 0 && (
               <section className="home-projects" aria-labelledby="home-projects-title">
                 <h2 id="home-projects-title">Your projects</h2>
@@ -1029,30 +1072,6 @@ export default function App() {
                 </div>
               </section>
             )}
-            <div className="button-row">
-              <button className="primary" onClick={() => setModal('new')}>
-                <Plus size={18} />
-                Start a project
-              </button>
-            </div>
-            <button className="text-button" onClick={() => setModal('restore')}>
-              <FolderOpen size={16} />
-              Open a project backup
-            </button>
-            {(hosted || localSharing) && (
-              <button className="text-button" onClick={() => setModal('join')}>
-                <MessageSquare size={16} />
-                {hosted ? 'Open a shared board' : 'Join a local board'}
-              </button>
-            )}
-            <p className="welcome-privacy">
-              {hosted
-                ? 'New projects are saved in this browser. You can share a project with other accounts on this workspace.'
-                : savedTo.kind === 'file'
-                  ? 'This workspace saves projects to a file on your computer.'
-                  : 'This workspace saves projects in this browser. Export a backup before clearing site data.'}
-            </p>
-            <SealHello start={() => void startDemo()} />
           </div>
         </main>
       ) : (
@@ -1730,6 +1749,17 @@ export default function App() {
               </span>
               <ArrowDownToLine size={19} />
             </button>
+            <button
+              disabled={!project.quotes.length}
+              onClick={() => download(`${exportName}-board.csv`, boardCSV(project, 'spreadsheet'), 'text/csv;charset=utf-8')}
+            >
+              <FileText size={23} />
+              <span>
+                <strong>Board CSV</strong>
+                <small>{project.quotes.length ? 'Each quote with its group, speaker and interview.' : 'File a quote to download the board.'}</small>
+              </span>
+              <ArrowDownToLine size={19} />
+            </button>
             <button onClick={() => download(`${exportName}-quotes.csv`, quoteCSV(project), 'text/csv;charset=utf-8')}>
               <QuoteIcon size={23} />
               <span>
@@ -1755,6 +1785,12 @@ export default function App() {
               <ArrowDownToLine size={19} />
             </button>
           </div>
+          <details>
+            <summary>Detailed board export</summary>
+            <button className="text-button" onClick={() => download(`${exportName}-board-details.csv`, boardCSV(project), 'text/csv;charset=utf-8')}>
+              Download CSV with IDs and transcript offsets
+            </button>
+          </details>
           <p className="small muted">
             {savedTo.kind === 'file'
               ? `Projects are saved in ${savedTo.path}. Keep regular project backups somewhere you trust.`

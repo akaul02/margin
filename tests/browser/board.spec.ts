@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 async function demo(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Try the synthetic demo' }).click();
+  await page.getByRole('button', { name: 'Try a practice interview' }).click();
   await page.getByRole('button', { name: 'Skip tutorial' }).click();
   await expect(page.getByRole('heading', { name: 'Board', exact: true })).toBeVisible();
 }

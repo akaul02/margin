@@ -13,7 +13,7 @@ async function signIn(page: Page, person = 'a') {
 async function demo(page: Page) {
   await page.goto('/');
   await signIn(page);
-  await page.getByRole('button', { name: 'Try the synthetic demo' }).click();
+  await page.getByRole('button', { name: 'Try a practice interview' }).click();
   await page.getByRole('button', { name: 'Skip tutorial' }).click();
 }
 async function card(page: Page) {
@@ -79,7 +79,7 @@ test('sign-in is accessible on desktop and phone; rejected sign-in never opens a
   await page.getByLabel('Password', { exact: true }).fill('wrong-synthetic-password');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Sign-in failed');
-  await expect(page.getByRole('button', { name: 'Try the synthetic demo' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Try a practice interview' })).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: 'screenshots/hosted-sign-in-phone.png', fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -183,7 +183,7 @@ test('account switches isolate saved projects, drafts and delayed network comple
   await expect(page.locator('.sticky-card')).toHaveCount(0);
   await expect(page.locator('.draft-banner')).toHaveCount(0);
   await expect(page.getByText('Private synthetic A draft', { exact: true })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Try the synthetic demo' }).click();
+  await page.getByRole('button', { name: 'Try a practice interview' }).click();
   await page.getByRole('button', { name: 'Skip tutorial' }).click();
   expect((await backup(page)).quotes).toHaveLength(0);
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();

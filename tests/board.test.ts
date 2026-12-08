@@ -46,6 +46,19 @@ it('collects uncoded participant cards and retains them in all evidence exports'
   const x = t.turns[0];
   expect(() => saveQuoteCard(p, t.id, x.id, x.start, x.end, t.text.slice(x.start, x.end))).toThrow(/participant/);
 });
+it('exports readable board columns and preserves the detailed format', () => {
+  const { p, q, t, turn } = board();
+  const header = '\uFEFF"Quote","Group","Speaker","Interview"';
+  expect(boardCSV(demoProject(), 'spreadsheet')).toBe(header);
+  t.name = '=example';
+  p.boardGroups[0].title = 'Access, "after work"';
+  moveCard(p, q.id, 'group-1');
+  expect(boardCSV(p, 'spreadsheet')).toBe(header + '\r\n' + `"${q.text}","Access, ""after work""","${turn.label}","'=example"`);
+  expect(boardCSV(p).split('\r\n')[0]).toBe(
+    '\uFEFF"quote_id","group_id","group_name","source_id","source_name","speaker","start_utf16","end_utf16_exclusive","exact_quote","comment_count","synthetic"',
+  );
+  expect(boardCSV(p)).toContain(`"${q.start}","${q.end}","${q.text}","1","true"`);
+});
 it('moves board cards without changing codes, themes, comments or quote provenance', () => {
   const { p, q } = board();
   const c = addCode(p, 'My label');

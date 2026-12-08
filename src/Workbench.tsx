@@ -244,7 +244,7 @@ export function Workbench({
           )}
         </>
       )}
-      {panel === 'coverage' && <Coverage project={p} jump={jump} />}
+      {panel === 'coverage' && <Coverage project={p} jump={jump} newCode={() => editCode('new')} />}
       {group && <GroupEditor project={p} group={group} change={change} close={() => setGroup(null)} />}
     </section>
   );
@@ -566,7 +566,7 @@ function GroupEditor({
     </Dialog>
   );
 }
-function Coverage({ project: p, jump }: { project: Project; jump: (q: Quote) => void }) {
+function Coverage({ project: p, jump, newCode }: { project: Project; jump: (q: Quote) => void; newCode: () => void }) {
   const [cell, setCell] = useState<{ transcriptId: string; speaker: string; codeId: string } | null>(null);
   const rows = coverageRows(p);
   const quotes = cell
@@ -579,69 +579,80 @@ function Coverage({ project: p, jump }: { project: Project; jump: (q: Quote) => 
     : [];
   return (
     <>
-      <div className="bench-heading">
-        <div>
-          <h2>Coding map</h2>
-          <p>A descriptive view of your coding activity. Select a count to inspect its quotes.</p>
-        </div>
-        <button onClick={() => download('margin-coding-map.csv', coverageCSV(p), 'text/csv;charset=utf-8')}>
+      <div className="bench-heading map-heading">
+        <h2>Coding map</h2>
+        <button className="text-button" onClick={() => download('margin-coding-map.csv', coverageCSV(p), 'text/csv;charset=utf-8')}>
           <ArrowDownToLine size={16} />
           Export map
         </button>
       </div>
-      <div className="method-note">
-        <strong>Counts are not importance or representativeness.</strong> Each cell counts distinct coded passages, including overlaps. A
-        zero means no saved quote with that code; it does not show absence of an experience. Speaker labels are grouped by their exact text
-        only within each source. No identity is inferred across sources.
-      </div>
-      {p.codes.length && rows.length ? (
-        <div className="matrix-scroll" role="region" aria-label="Coding map, scroll horizontally for more codes" tabIndex={0}>
-          <table className="coding-matrix">
-            <caption>Coded quote counts by source and participant label</caption>
-            <thead>
-              <tr>
-                <th scope="col">Source / speaker label</th>
-                {p.codes.map(c => (
-                  <th scope="col" key={c.id}>
-                    <CodeDot color={c.color} />
-                    {c.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(r => (
-                <tr key={`${r.transcriptId}:${r.speaker}`}>
-                  <th scope="row">
-                    {r.transcript}
-                    <small>{r.speaker}</small>
-                  </th>
+      {p.codes.length > 0 && rows.length > 0 ? (
+        <>
+          <div className="matrix-scroll" role="region" aria-label="Quote counts by transcript and code" tabIndex={0}>
+            <table className="coding-matrix">
+              <caption className="sr-only">Saved quotes by transcript, speaker and code. Select a count to read the quotes.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Transcript and speaker</th>
                   {p.codes.map(c => (
-                    <td key={c.id}>
-                      <button
-                        className={r.counts[c.id] ? 'has-quotes' : ''}
-                        aria-label={`${r.transcript}, ${r.speaker}, ${c.name}: ${r.counts[c.id]} quotes`}
-                        onClick={() => setCell({ transcriptId: r.transcriptId, speaker: r.speaker, codeId: c.id })}
-                      >
-                        {r.counts[c.id]}
-                      </button>
-                    </td>
+                    <th scope="col" key={c.id}>
+                      <CodeDot color={c.color} />
+                      {c.name}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map(r => (
+                  <tr key={`${r.transcriptId}:${r.speaker}`}>
+                    <th scope="row">
+                      {r.transcript}
+                      <small>{r.speaker}</small>
+                    </th>
+                    {p.codes.map(c => (
+                      <td key={c.id}>
+                        <button
+                          className={r.counts[c.id] ? 'has-quotes' : ''}
+                          aria-label={`${r.transcript}, ${r.speaker}, ${c.name}: ${r.counts[c.id]} quotes`}
+                          onClick={() => setCell({ transcriptId: r.transcriptId, speaker: r.speaker, codeId: c.id })}
+                        >
+                          {r.counts[c.id]}
+                        </button>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <details className="map-counts">
+            <summary>How quotes are counted</summary>
+            <p>
+              Each count opens the quotes saved under that code. Overlapping passages count separately. A zero means no quote was coded in
+              that cell.
+            </p>
+            <p>
+              Speaker labels belong to each transcript. The counts alone can’t tell you how much an experience mattered or how widely it was
+              shared.
+            </p>
+          </details>
+        </>
+      ) : rows.length > 0 ? (
+        <div className="map-empty">
+          <p>Create a code to start counting quotes in your transcripts.</p>
+          <button onClick={newCode}>
+            <Plus size={16} />
+            New code
+          </button>
         </div>
       ) : (
-        <Empty title="No history yet" icon={<Table2 />}>
-          <p>Add participant sources and codes to explore your coding activity.</p>
-        </Empty>
+        <p className="map-empty">The map needs a transcript with at least one speaker marked as a participant.</p>
       )}
       {cell && (
         <Dialog
           wide
           title={`${p.codes.find(c => c.id === cell.codeId)?.name} · ${cell.speaker}`}
-          subtitle={`${quotes.length} exact coded passages in this source`}
+          subtitle={p.transcripts.find(t => t.id === cell.transcriptId)?.name}
           close={() => setCell(null)}
         >
           {quotes.map(q => (
@@ -655,7 +666,7 @@ function Coverage({ project: p, jump }: { project: Project; jump: (q: Quote) => 
               }}
             />
           ))}
-          {!quotes.length && <p>No saved quotes carry this code for this speaker label in this source.</p>}
+          {!quotes.length && <p>No quotes from this speaker have this code in this transcript.</p>}
         </Dialog>
       )}
     </>

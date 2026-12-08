@@ -545,7 +545,7 @@ export function QuoteBoard({
           </nav>
         )}
         <div className="board-actions">
-          <button className="text-button" onClick={() => setGroup('new')}>
+          <button className="text-button" data-tour="new-group" onClick={() => setGroup('new')}>
             <Plus size={16} />
             New group
           </button>
@@ -1353,14 +1353,14 @@ function HandoffDialog({
         </div>
       </section>
       <p className="share-csv">
-        Spreadsheet:{' '}
-        <button className="text-button" onClick={() => download(`${name}-board.csv`, boardCSV(p), 'text/csv;charset=utf-8')}>
+        Spreadsheets{' '}
+        <button className="text-button" disabled={!p.quotes.length} onClick={() => download(`${name}-board.csv`, boardCSV(p, 'spreadsheet'), 'text/csv;charset=utf-8')}>
           Board CSV
         </button>{' '}
-        ·{' '}
         <button className="text-button" onClick={() => download(`${name}-notes.csv`, commentsCSV(p), 'text/csv;charset=utf-8')}>
           Notes CSV
         </button>
+        {!p.quotes.length && <span> File a quote to download the board.</span>}
       </p>
     </Dialog>
   );

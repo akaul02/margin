@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 async function demo(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Try the synthetic demo' }).click();
+  await page.getByRole('button', { name: 'Try a practice interview' }).click();
   await page.getByRole('button', { name: 'Skip tutorial' }).click();
   await page.getByRole('button', { name: 'Transcripts', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'A visit to the neighborhood library' })).toBeVisible();
@@ -476,85 +476,64 @@ test('a project can be deleted with its restore points after an optional backup'
   await expect(page.getByRole('button', { name: /^Synthetic delete me/ })).toHaveCount(0);
 });
 
-test('the demo tutorial walks through the core loop with Ceal and moves on by itself', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Try the synthetic demo' }).click();
-  const coach = page.locator('.driver-popover');
-  await expect(coach).toContainText('Step 1 of 15');
-  await expect(coach).toContainText('Ceal');
-  await expect(coach.locator('.seal-guide')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Transcripts', exact: true }).click();
-  await expect(coach).toContainText('Step 2 of 15');
-  await page.getByRole('button', { name: 'Select passage', exact: true }).first().click();
-  await page.getByRole('button', { name: 'Use entire turn' }).click();
-  await expect(coach).toContainText('Step 3 of 15');
-  await page.keyboard.press('0');
-  await expect(coach).toContainText('Step 4 of 15');
-  await page.getByRole('button', { name: 'New group', exact: true }).first().click();
-  await page.getByLabel('Group name', { exact: true }).fill('Feeling welcome');
-  await page.getByRole('button', { name: 'Create group', exact: true }).click();
-  await expect(coach).toContainText('Step 5 of 15');
-  await page.getByRole('button', { name: 'Select passage', exact: true }).nth(1).click();
-  await page.getByRole('button', { name: 'Use entire turn' }).click();
-  await page.keyboard.press('1');
-  await expect(coach).toContainText('Step 6 of 15');
-  await page.getByRole('button', { name: 'Board', exact: true }).click();
-  await expect(coach).toContainText('Step 7 of 15');
-  await expect(page.locator('.board-group').filter({ hasText: 'Feeling welcome' }).locator('.group-count')).toHaveText('1');
-  await coach.getByRole('button', { name: 'Next' }).click();
-  await expect(coach).toContainText('Step 8 of 15');
-  await page.getByRole('button', { name: 'Add note to Feeling welcome' }).click();
-  await page.keyboard.type('Being recognised matters.');
-  await page.keyboard.press('Enter');
-  await expect(coach).toContainText('Step 9 of 15');
-  await expect(page.locator('.board-note .note-words')).toHaveText('Being recognised matters.');
-  for (const [step, title] of [
-    [9, 'Group labels'],
-    [10, 'Find and share'],
-    [11, 'Memos'],
-    [12, 'Codes'],
-    [13, 'Safe to experiment'],
-    [14, 'Keep a copy'],
-  ] as const) {
-    await expect(coach).toContainText(`Step ${step} of 15`);
-    await expect(coach).toContainText(title);
-    await coach.getByRole('button', { name: 'Next' }).click();
-  }
-  await expect(coach).toContainText('Step 15 of 15');
-  await page.getByRole('button', { name: 'Finish' }).click();
-  await expect(coach).toHaveCount(0);
-  await expect(page.locator('.seal-guide')).toHaveCount(0);
-});
+for (const width of [375, 1280]) {
+  test(`the practice guide files and moves a real quote at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 375 ? 667 : 800 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Try a practice interview' }).click();
+    const coach = page.locator('.driver-popover');
+    async function next(label: string, step: number) {
+      await expect(coach).toContainText(`${step} of 7`);
+      await expect(coach.locator('.tour-seal')).toBeInViewport({ ratio: 1 });
+      const button = coach.getByRole('button', { name: label, exact: true });
+      await expect(button).toBeInViewport({ ratio: 1 });
+      await button.click();
+    }
+    await next('Open transcripts', 1);
+    if (width === 375) {
+      await next('Select first sentence', 2);
+    } else {
+      await page.getByRole('button', { name: 'Select passage', exact: true }).first().click();
+      await page.getByRole('button', { name: 'Use entire turn' }).click();
+    }
+    await next('Add to Ungrouped', 3);
+    await next('Open board', 4);
+    await next('New group', 5);
+    await page.getByLabel('Group name', { exact: true }).fill('After work');
+    await page.getByRole('button', { name: 'Create group', exact: true }).click();
+    await expect(coach.locator('.tour-drag')).toBeVisible();
+    await next('Move quote', 6);
+    await page.getByLabel('Move to group').selectOption({ label: 'After work' });
+    await page.getByRole('button', { name: 'Move card', exact: true }).click();
+    await next('Finish', 7);
+    await expect(coach).toHaveCount(0);
+    await expect(page.locator('.board-group').filter({ hasText: 'After work' }).locator('.sticky-card')).toContainText('I went on a Tuesday after work.');
+  });
+}
+
 test('the browser-only demo offers a practice board without offering a local session', async ({ page }) => {
   await page.route('**/api/health', route => route.fulfill({ status: 404, body: '' }));
   const response = page.waitForResponse(r => new URL(r.url()).pathname === '/api/health');
   await page.goto('/');
   await response;
-  await expect(page.getByRole('button', { name: 'Try the synthetic demo' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Try a practice interview' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Join a local board' })).toHaveCount(0);
 });
 
-test('Ceal says hello once on a first visit and can start the tour', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('the practice interview stays beside Start a project on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
   await page.goto('/');
-  const hello = page.getByRole('region', { name: 'Tour guide' });
-  await expect(hello).toContainText('Try filing a quote from a fictional interview.');
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await hello.getByRole('button', { name: 'No thanks' }).click();
-  await expect(hello).toHaveCount(0);
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Start a project' })).toBeVisible();
-  await expect(hello).toHaveCount(0);
-  await page.evaluate(() => localStorage.removeItem('margin-seal-hello'));
-  await page.reload();
-  await hello.getByRole('button', { name: 'Try the synthetic demo' }).click();
-  await expect(page.locator('.driver-popover')).toContainText('Step 1 of 15');
+  const actions = page.locator('.welcome .button-row');
+  const practice = actions.getByRole('button', { name: 'Try a practice interview' });
+  await expect(actions.getByRole('button', { name: 'Start a project' })).toBeInViewport();
+  await expect(practice).toBeInViewport();
+  await practice.click();
   await page.getByRole('button', { name: 'Skip tutorial' }).click();
-  await expect(page.locator('.driver-popover')).toHaveCount(0);
-  await expect(page.locator('.seal-guide')).toHaveCount(0);
-  await page.goto('/');
-  await expect(hello).toHaveCount(0);
+  await page.getByRole('link', { name: 'Margin home' }).click();
+  await expect(practice).toBeInViewport();
+  await expect(page.getByRole('button', { name: /Everyday places.*Synthetic demo/ })).toBeVisible();
 });
+
 test('display settings: light, dark or the system theme, and a remembered text size', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto('/');
