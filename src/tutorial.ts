@@ -5,7 +5,7 @@ import { calm, SealGuide, typeOut } from './seal';
 
 /* A hands-on walkthrough of the synthetic demo, in the style of a game tutorial: each step
    spotlights the real control, and moves on by itself once the reader has done the thing.
-   Ceal, the lab's seal, rides along beside each step's bubble. */
+   Ceal follows the tutorial as its focus moves. */
 export type TutorialState = { view: string; selection: boolean; quotes: number; groups: number; grouped: number; notes: number };
 type Step = { element: string | (() => Element); title: string; text: string; done?: (s: TutorialState) => boolean };
 
@@ -63,7 +63,7 @@ export const tutorialSteps: Step[] = [
   {
     element: '.board-actions',
     title: 'Find and share',
-    text: 'All quotes lists every quote. Work together shares the board with co-authors.',
+    text: 'All quotes lists the saved passages. Open Work together for this workspace’s sharing options.',
   },
   {
     element: '[data-nav="memos"]',

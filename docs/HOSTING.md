@@ -1,13 +1,11 @@
 # Hosting Margin (Supabase + Vercel)
 
-Margin is local by default: projects stay on each researcher's computer. Hosting is an opt-in
-deployment for labs that want to share boards online. It adds sign-in, and a project only leaves a
-researcher's browser when they choose **Work together → Share this project**. After that it is stored
-in the lab's own Supabase project, and only the accounts added to that project can open it. Everyone
-else who signs in sees only their own projects and the demo.
+Use this setup when your team wants to share a board online. Your team runs the app on Vercel
+and manages its own Supabase project. A researcher can sign in and still keep a project in that
+browser. Choosing **Work together → Share this project** uploads it to the team’s database.
+The project owner can then add collaborators who have accounts on that deployment.
 
-Before sharing real interview data, confirm that your IRB protocol allows de-identified transcripts
-to be stored with Supabase, a US cloud database.
+Before uploading study transcripts, check that your protocol allows your team’s hosting setup.
 
 ## 1. Supabase
 

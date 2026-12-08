@@ -1,56 +1,4 @@
-// Ceal, the lab's seal, walks people through the tutorial. Plain DOM rather than React so it can
-// ride inside driver.js's popover (which lives in the browser's top layer) and hop between steps.
-// Every move is a transform; with reduced motion Ceal simply appears where it needs to be.
-
-export const SEAL_SVG = `<svg class="seal-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="seal-fur" gradientUnits="userSpaceOnUse" x1="36" y1="22" x2="98" y2="92">
-      <stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#eff4f9"/><stop offset="1" stop-color="#d4deea"/>
-    </linearGradient>
-  </defs>
-  <ellipse class="seal-shadow" cx="64" cy="112.2" rx="35" ry="4.2" fill="#0e2052" opacity="0.15"/>
-  <g class="seal-tail"><path d="M82 101 C 90 99.6 97 99.2 102 98.2 C 105.6 95.4 110.4 95.2 111.6 97.8 C 112.6 100.4 110 102.6 107 103.2 C 110.4 103.8 113 105.8 112 108.2 C 110.8 110.6 106 110.4 102 108.6 C 96 108.6 89 109.4 82 109.2 Z" fill="#c9d5e4"/></g>
-  <g class="seal-flipper seal-flipper-r"><path d="M86.1 74.67 C90.26 77.14 94.56 79.47 97.19 82.23 C100.18 85.43 100.35 88.65 98.16 90.52 C95.85 92.52 92.02 91.38 89.32 88.69 C85.98 85.3 83.73 82.13 81.9 79.33 C81.79 77.18 83.95 74.78 86.1 74.67 Z" fill="#c9d5e4"/></g>
-  <g class="seal-body">
-    <path d="M58 44 C 66 42 73.5 41 76.6 41.5 C 77.4 52 84.5 58 90.5 65.5 C 96.5 73.5 98.4 86 96.6 95.5 C 95 104 88 110.8 72 110.8 L 56 110.8 C 42 110.8 33.2 106.6 30 98.4 C 27 90.6 27.4 80.6 31.2 72.6 C 34.2 66 41 58 47 54 C 50.4 49.6 53.6 45.2 58 44 Z" fill="url(#seal-fur)"/>
-    <ellipse cx="54" cy="92.5" rx="19" ry="15.6" fill="#ffffff" opacity="0.85"/>
-    <g class="seal-scarf">
-      <path d="M28.6 57.4 C 42 66.4 66 66.6 86.4 56.6 C 88.4 57.6 89.6 61.4 89.2 64.8 C 68 76.6 42 76.6 27.8 66.2 C 26.2 63.6 26.6 59.2 28.6 57.4 Z" fill="#31c5f4"/>
-      <path class="seal-scarf-tail" d="M66.2 70.6 L 74.6 69.4 C 76.6 75.6 79.6 82.6 81.6 88.6 C 79.6 91.4 75.6 92.6 72.4 91.8 C 70.8 85.2 68.6 77 66.2 70.6 Z" fill="#1aa6d8"/>
-      <path d="M65.6 68.6 C 67.2 66.4 73 66 75 68.2 C 76.2 70.8 74.4 73.6 70.6 73.8 C 67.2 73.8 65 71.4 65.6 68.6 Z" fill="#31c5f4"/>
-    </g>
-    <g class="seal-head">
-      <path d="M46.6 18.6 C 45.2 13 48.8 8.6 54.8 9.2 C 52.2 10.4 51.2 12.6 52 14.8 C 52.6 16.4 53.8 17.6 55.2 18.4 Z" fill="url(#seal-fur)"/>
-      <path d="M50.5 16 C 65.5 16 76.8 26.5 76.8 41.5 C 76.8 56 66 65.6 50.5 65.6 C 35 65.6 24.2 56 24.2 41.5 C 24.2 26.5 35.5 16 50.5 16 Z" fill="url(#seal-fur)"/>
-      <ellipse cx="31.4" cy="53.4" rx="4.3" ry="2.6" fill="#ff9fb3" opacity="0.55"/>
-      <ellipse cx="65.6" cy="52.4" rx="4.3" ry="2.6" fill="#ff9fb3" opacity="0.55"/>
-      <g class="seal-eye"><g class="seal-pupil">
-        <ellipse cx="37.6" cy="43.2" rx="5.3" ry="6.1" fill="#0e2052"/>
-        <ellipse cx="38.1" cy="46.9" rx="2.9" ry="1.3" fill="#31c5f4" opacity="0.35"/>
-        <circle cx="35.9" cy="40.8" r="2.1" fill="#ffffff"/>
-        <circle cx="39.7" cy="44.6" r="0.95" fill="#ffffff"/>
-      </g></g>
-      <g class="seal-eye"><g class="seal-pupil">
-        <ellipse cx="58.6" cy="42.4" rx="5.3" ry="6.1" fill="#0e2052"/>
-        <ellipse cx="59.1" cy="46.1" rx="2.9" ry="1.3" fill="#31c5f4" opacity="0.35"/>
-        <circle cx="56.9" cy="40" r="2.1" fill="#ffffff"/>
-        <circle cx="60.7" cy="43.8" r="0.95" fill="#ffffff"/>
-      </g></g>
-      <g fill="#d3dce8"><ellipse cx="43.1" cy="55.3" rx="5.2" ry="4.1"/><ellipse cx="50.9" cy="55.3" rx="5.2" ry="4.1"/></g>
-      <g fill="#ffffff"><ellipse cx="43.1" cy="54.4" rx="5.2" ry="4.1"/><ellipse cx="50.9" cy="54.4" rx="5.2" ry="4.1"/></g>
-      <path d="M44.3 49.7 Q 47 48.3 49.7 49.7 Q 49.5 52.3 47 53.1 Q 44.5 52.3 44.3 49.7 Z" fill="#0e2052"/>
-      <ellipse cx="46" cy="50" rx="0.95" ry="0.5" fill="#ffffff" opacity="0.7"/>
-      <path class="seal-mouth" d="M42.9 56.9 Q 45 59.3 47 57.1 Q 49 59.3 51.1 56.9" fill="none" stroke="#0e2052" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-      <g class="seal-mouth-open" fill="#0e2052"><path d="M43.4 56.6 Q 47 57.6 50.6 56.6 Q 50.5 62 47 62.1 Q 43.5 62 43.4 56.6 Z"/><path d="M44.7 60.2 Q 47 58.9 49.3 60.2 Q 48.5 61.8 47 61.85 Q 45.5 61.8 44.7 60.2 Z" fill="#ff8fa8"/></g>
-      <g class="seal-whiskers" fill="#0e2052" opacity="0.6">
-        <circle cx="40" cy="53.9" r="0.7"/><circle cx="42.4" cy="55.6" r="0.7"/><circle cx="39.9" cy="56.9" r="0.7"/>
-        <circle cx="54" cy="53.9" r="0.7"/><circle cx="51.6" cy="55.6" r="0.7"/><circle cx="54.1" cy="56.9" r="0.7"/>
-        <path d="M37.4 54.6 L 31.6 53.2 M 37.6 56.8 L 31.8 57.8 M 56.6 54.6 L 62.4 53.2 M 56.4 56.8 L 62.2 57.8" fill="none" stroke="#0e2052" stroke-width="0.85" stroke-linecap="round"/>
-      </g>
-    </g>
-  </g>
-  <g class="seal-flipper seal-flipper-l"><path d="M41.86 75.65 C40.22 80.48 38.76 85.41 36.5 88.72 C33.86 92.51 30.58 93.39 28.18 91.54 C25.61 89.59 25.95 85.4 28.12 82.04 C30.88 77.86 33.66 74.84 36.14 72.35 C38.33 71.76 41.27 73.46 41.86 75.65 Z" fill="#dbe4ef"/></g>
-</svg>`;
+// The tour guide follows the active driver.js popover, including when it enters the browser’s top layer.
 
 const FISH = `<svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 7 C 6 1 14 1 18 7 C 14 13 6 13 2 7 Z M 18 7 L 23 2 L 23 12 Z" fill="#1aa6d8"/><circle cx="7" cy="6" r="1.2" fill="#0e2052"/></svg>`;
 const PAPERS = ['#fff2a6', '#ffd3df', '#cde7ff', '#d4f1c5', '#ffd9b3', '#e4daff', '#c6efe4', '#ffcfc7', '#e7f5b3'];
@@ -63,20 +11,6 @@ const done = (a: Animation) =>
     () => undefined,
   );
 const frame = () => new Promise(r => requestAnimationFrame(() => r(undefined)));
-
-/** Ceal's eyes follow the pointer (mirrored when Ceal faces right). */
-export function lookAt(root: Element, x: number, y: number) {
-  const mirrored = root.closest('[data-facing="right"]') !== null;
-  for (const eye of root.querySelectorAll<SVGGElement>('.seal-pupil')) {
-    const r = eye.getBoundingClientRect();
-    let dx = x - (r.left + r.width / 2);
-    const dy = y - (r.top + r.height / 2);
-    const d = Math.hypot(dx, dy) || 1;
-    const k = Math.min(1.7, d / 30) / d;
-    if (mirrored) dx = -dx;
-    eye.style.transform = `translate(${(dx * k).toFixed(2)}px, ${(dy * k).toFixed(2)}px)`;
-  }
-}
 
 /** A stage in the top layer for exits and confetti, raised above driver.js each time it is used. */
 function stage() {
@@ -146,17 +80,13 @@ export class SealGuide {
   private last: DOMRect | null = null;
   private busy = false;
   private ticket = 0;
-  private stop: () => void;
   constructor() {
     this.el = document.createElement('div');
     this.el.className = 'seal seal-guide';
     this.el.setAttribute('aria-hidden', 'true');
     this.el.dataset.mood = 'idle';
-    this.el.innerHTML = `<div class="seal-turn"><div class="seal-squash">${SEAL_SVG}</div></div>`;
+    this.el.innerHTML = `<div class="seal-turn"><div class="seal-squash"><span class="seal-art"></span></div></div>`;
     this.squash = this.el.querySelector('.seal-squash')!;
-    const follow = (e: PointerEvent) => lookAt(this.el, e.clientX, e.clientY);
-    addEventListener('pointermove', follow, { passive: true });
-    this.stop = () => removeEventListener('pointermove', follow);
   }
   mood(mood: Mood) {
     this.el.dataset.mood = mood;
@@ -236,17 +166,7 @@ export class SealGuide {
     this.last = this.place(popover, target);
   }
   private aim(me: DOMRect, t: DOMRect) {
-    const tx = t.left + t.width / 2,
-      ty = t.top + t.height / 2;
-    const right = tx > me.left + me.width / 2;
-    this.el.dataset.facing = right ? 'right' : 'left';
-    // The front flipper's shoulder, and the angle it rests at (down and to the left).
-    const sx = me.left + (right ? 1 - 39 / 120 : 39 / 120) * me.width,
-      sy = me.top + (74 / 120) * me.height;
-    let angle = (Math.atan2(ty - sy, tx - sx) * 180) / Math.PI;
-    if (right) angle = 180 - angle;
-    const turn = ((angle - 120 + 540) % 360) - 180;
-    this.el.style.setProperty('--point', `${Math.max(-40, Math.min(170, turn)).toFixed(1)}deg`);
+    this.el.dataset.facing = t.left + t.width / 2 > me.left + me.width / 2 ? 'right' : 'left';
   }
   /** First appearance: a belly slide in from the right edge, a pop up, and a wave. */
   private async arrive(now: DOMRect) {
@@ -343,7 +263,6 @@ export class SealGuide {
   }
   /** Leaves the closing tour: waves and slides off when skipped, dives off with a splash when finished. */
   async leave(finished: boolean) {
-    this.stop();
     this.ticket++;
     const r = this.last && this.el.isConnected ? this.el.getBoundingClientRect() : this.last;
     // Stop any slide or hop in progress so the goodbye starts from where Ceal is on screen.

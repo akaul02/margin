@@ -43,9 +43,7 @@ async function restore(page: Page, raw: string) {
 
 test('welcome, empty project and accessible first steps', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Margin', exact: true })).toBeVisible();
-  // Check the settled colors after the welcome bubble's entrance fade.
-  await page.locator('.seal-hello-bubble').evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
+  await expect(page.getByRole('heading', { name: 'Interview projects', exact: true })).toBeVisible();
   await page.screenshot({ path: 'screenshots/01-welcome-desktop.png', fullPage: true });
   const scan = await new AxeBuilder({ page }).analyze();
   expect(scan.violations).toEqual([]);
@@ -527,6 +525,15 @@ test('the demo tutorial walks through the core loop with Ceal and moves on by it
   await expect(coach).toHaveCount(0);
   await expect(page.locator('.seal-guide')).toHaveCount(0);
 });
+test('the browser-only demo offers a practice board without offering a local session', async ({ page }) => {
+  await page.route('**/api/health', route => route.fulfill({ status: 404, body: '' }));
+  const response = page.waitForResponse(r => new URL(r.url()).pathname === '/api/health');
+  await page.goto('/');
+  await response;
+  await expect(page.getByRole('button', { name: 'Try the synthetic demo' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Join a local board' })).toHaveCount(0);
+});
+
 test('Ceal says hello once on a first visit and can start the tour', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -540,7 +547,7 @@ test('Ceal says hello once on a first visit and can start the tour', async ({ pa
   await expect(hello).toHaveCount(0);
   await page.evaluate(() => localStorage.removeItem('margin-seal-hello'));
   await page.reload();
-  await hello.getByRole('button', { name: 'Show me around' }).click();
+  await hello.getByRole('button', { name: 'Try the synthetic demo' }).click();
   await expect(page.locator('.driver-popover')).toContainText('Step 1 of 15');
   await page.getByRole('button', { name: 'Skip tutorial' }).click();
   await expect(page.locator('.driver-popover')).toHaveCount(0);

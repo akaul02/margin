@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { calm, lookAt, SEAL_SVG } from './seal';
+import { useState } from 'react';
+import { calm } from './seal';
 
 const GREETED = 'margin-seal-hello';
 const greeted = () => {
@@ -22,36 +22,30 @@ export const markGreeted = () => {
 export function SealHello({ start }: { start: () => void }) {
   const [shown, setShown] = useState(() => !greeted()),
     [leaving, setLeaving] = useState(false);
-  const figure = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!shown) return;
-    const follow = (e: PointerEvent) => figure.current && lookAt(figure.current, e.clientX, e.clientY);
-    addEventListener('pointermove', follow, { passive: true });
-    return () => removeEventListener('pointermove', follow);
-  }, [shown]);
-  if (!shown) return null;
+  if (!shown)
+    return (
+      <button className="text-button demo-link" onClick={start}>
+        Try the synthetic demo
+      </button>
+    );
   return (
     <section className={`seal-hello${leaving ? ' leaving' : ''}`} aria-label="Tour guide">
-      <div
-        className="seal seal-hello-figure"
-        data-mood={leaving ? 'wave' : 'hello'}
-        ref={figure}
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: SEAL_SVG }}
-      />
+      <div className="seal seal-hello-figure" aria-hidden="true">
+        <span className="seal-art" />
+      </div>
       <div className="seal-hello-bubble">
         <p>
-          <strong>Hi, I’m Ceal!</strong> New here? I’ll show you around a practice interview. It takes about a minute.
+          <strong>Hi, I’m Ceal!</strong> I’ll show you how to file a quote from a practice interview.
         </p>
         <div className="seal-hello-actions">
           <button
-            className="primary"
+            className="text-button"
             onClick={() => {
               markGreeted();
               start();
             }}
           >
-            Show me around
+            Try the synthetic demo
           </button>
           <button
             className="text-button"

@@ -1,0 +1,44 @@
+<svg width="976" height="477" viewBox="0 0 976 477" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Quote board and transcript">
+<rect width="976" height="477" fill="#F3F4F6"/>
+<text id="Board heading" fill="#152033" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="28" font-weight="bold" letter-spacing="0em"><tspan x="24" y="49.548">Everyday places</tspan></text>
+<g id="Feeling known">
+<text id="Group name" fill="#182430" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="23" font-weight="bold" letter-spacing="0em"><tspan x="24" y="96.843">Feeling known</tspan></text>
+<g id="P01 quote">
+<rect x="24" y="122" width="271" height="126" rx="8" fill="#FFF2A6"/>
+<text id="Participant" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="40" y="148.774">P01</tspan></text>
+<text id="Quote" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" letter-spacing="0em"><tspan x="40" y="179.045">The person at the front </tspan><tspan x="40" y="204.045">desk recognized me.</tspan></text>
+</g>
+<g id="P02 quote">
+<rect x="24" y="262" width="271" height="126" rx="8" fill="#FFF2A6"/>
+<text id="Participant_2" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="40" y="288.774">P02</tspan></text>
+<text id="Quote_2" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" letter-spacing="0em"><tspan x="40" y="319.045">Eventually someone asked </tspan><tspan x="40" y="344.045">me to help water.</tspan></text>
+</g>
+</g>
+<g id="Getting there">
+<text id="Group name_2" fill="#182430" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="23" font-weight="bold" letter-spacing="0em"><tspan x="317" y="96.843">Getting there</tspan></text>
+<g id="P01 quote_2">
+<rect x="318" y="123" width="269" height="124" rx="7" fill="#FFD3DF"/>
+<rect x="318" y="123" width="269" height="124" rx="7" stroke="#3C576F" stroke-width="2"/>
+<text id="Participant_3" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="333" y="148.774">P01</tspan></text>
+<text id="Quote_3" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" letter-spacing="0em"><tspan x="333" y="179.045">The bus only comes once </tspan><tspan x="333" y="204.045">an hour in the evening.</tspan></text>
+</g>
+<g id="P02 quote_2">
+<rect x="317" y="262" width="271" height="126" rx="8" fill="#FFD3DF"/>
+<text id="Participant_4" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="333" y="288.774">P02</tspan></text>
+<text id="Quote_4" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" letter-spacing="0em"><tspan x="333" y="319.045">The gate is sometimes </tspan><tspan x="333" y="344.045">locked when the sign says </tspan><tspan x="333" y="369.045">it should be open.</tspan></text>
+</g>
+</g>
+<g id="Source and notes">
+<rect id="Panel" x="615.5" y="30.5" width="336" height="421" rx="9.5" fill="white" stroke="#C4C9D4"/>
+<text id="Title" fill="#182430" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="23" font-weight="bold" letter-spacing="0em"><tspan x="637" y="76.843">Source &#38; notes</tspan></text>
+<text id="Interviewer label" fill="#24394A" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="15" font-weight="bold" letter-spacing="0em"><tspan x="637" y="111.115">Interviewer</tspan></text>
+<text id="Question" fill="#465268" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="637" y="136.682">Was there anything that made the </tspan><tspan x="637" y="161.682">visit difficult?</tspan></text>
+<rect id="Selected passage" x="633" y="204" width="301" height="56" rx="3" fill="#FFF2A6"/>
+<text id="Selected quote" fill="#172330" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" font-weight="500" letter-spacing="0em"><tspan x="637" y="225.682">The bus only comes once an hour </tspan><tspan x="637" y="250.682">in the evening.</tspan></text>
+<text id="Surrounding conversation" fill="#24394A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="637" y="297.682">I kept checking the time instead of </tspan><tspan x="637" y="322.682">settling into what I was reading. </tspan><tspan x="637" y="347.682">Sometimes I leave early just so I </tspan><tspan x="637" y="372.682">do not miss it.</tspan></text>
+<text id="Transcript link" fill="#254A80" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="637" y="420.956">View in transcript</tspan></text>
+<text id="Participant label" fill="#24394A" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="15" font-weight="bold" letter-spacing="0em"><tspan x="637" y="194.115">P01</tspan></text>
+</g>
+</g>
+</svg>

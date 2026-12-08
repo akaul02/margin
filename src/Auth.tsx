@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createClient, isAuthRetryableFetchError, type Session } from '@supabase/supabase-js';
 import { LogOut } from 'lucide-react';
-import cealLogo from './assets/ceal-logo.png';
 import App from './App';
 import { Field, ErrorBox } from './ui';
 import { WorkspaceContext, type WorkspaceServices } from './WorkspaceContext';
@@ -179,7 +178,7 @@ function AccountWorkspace({ config }: { config: Config }) {
       <main className="auth-page">
         <div className="auth-card">
           <h1>Sign in</h1>
-          <p>Use the account your lab set up for you.</p>
+          <p>Use the account your team set up for this workspace.</p>
           {checking ? (
             <p role="status">Checking your sign-in…</p>
           ) : (
@@ -222,7 +221,7 @@ function AccountWorkspace({ config }: { config: Config }) {
               </button>
             </form>
           )}
-          <p className="small muted">Projects stay in your browser until you share them with people you invite. No AI analysis.</p>
+          <p className="small muted">You can open shared projects you have been invited to.</p>
         </div>
       </main>
     </>
@@ -233,7 +232,6 @@ function AuthHeader() {
   return (
     <header className="app-header">
       <span className="brand">
-        <img className="brand-logo" src={cealLogo} alt="" />
         <span className="brand-name">Margin</span>
       </span>
     </header>

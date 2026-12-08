@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import cealLogo from './assets/ceal-logo.png';
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -93,6 +92,7 @@ export default function App() {
     { hosted } = services;
   const { loadWorkspace, rawWorkspace, saveWorkspace: writeWorkspace, deleteProjectStorage, savedIn } = services.storage;
   const { createRoom, readRoom, writeRoom, watchRoom, sendOperation, assertShareableProject, assertShareableEdit } = services.collaboration;
+  const [localSharing, setLocalSharing] = useState(false);
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const workspaceRef = useRef<Workspace | null>(null);
   workspaceRef.current = workspace;
@@ -153,6 +153,17 @@ export default function App() {
   const [deletingTranscript, setDeletingTranscript] = useState<Transcript | null>(null);
   const display = useDisplay();
   const project = workspace?.projects.find(p => p.id === workspace.activeId) ?? null;
+  const onHome = !!workspace && !project;
+  useEffect(() => {
+    if (!onHome || hosted) return;
+    let active = true;
+    void services.collaboration.sharingAvailable().then(available => {
+      if (active) setLocalSharing(available);
+    });
+    return () => {
+      active = false;
+    };
+  }, [onHome, hosted, services.collaboration]);
   const transcript = project?.transcripts.find(t => t.id === transcriptId) ?? project?.transcripts[0];
   const tips = useTips(project, view);
   useTutorial(
@@ -881,7 +892,6 @@ export default function App() {
           aria-label="Margin home"
           title="Home: all projects"
         >
-          <img className="brand-logo" src={cealLogo} alt="" />
           <span className="brand-name">Margin</span>
         </a>
         <nav className="view-nav top-nav" aria-label="Workspace views">
@@ -979,11 +989,8 @@ export default function App() {
       {!project ? (
         <main id="main" className="welcome" tabIndex={-1}>
           <div className="welcome-copy">
-            <h1>Margin</h1>
-            <p>
-              A quote board for qualitative analysis. Import interview transcripts, pull out participant quotes, and group them on a shared
-              board.
-            </p>
+            <h1>Interview projects</h1>
+            <p>Highlight a passage in an interview to put it on the board. Each quote links back to the conversation it came from.</p>
             {workspace.projects.length > 0 && (
               <section className="home-projects" aria-labelledby="home-projects-title">
                 <h2 id="home-projects-title">Your projects</h2>
@@ -1022,35 +1029,30 @@ export default function App() {
                 </div>
               </section>
             )}
-            <SealHello start={() => void startDemo()} />
             <div className="button-row">
               <button className="primary" onClick={() => setModal('new')}>
                 <Plus size={18} />
                 Start a project
-              </button>
-              <button onClick={startDemo}>
-                Try the synthetic demo
-                <ArrowRight size={17} />
               </button>
             </div>
             <button className="text-button" onClick={() => setModal('restore')}>
               <FolderOpen size={16} />
               Open a project backup
             </button>
-            <button className="text-button" onClick={() => setModal('join')}>
-              <MessageSquare size={16} />
-              {hosted ? 'Open a shared board' : 'Join a local board'}
-            </button>
-            <div className="welcome-privacy">
-              <LockKeyhole size={17} />
-              <span>
-                {hosted
-                  ? 'Projects stay in your browser until you share them with people you invite. No AI analysis.'
-                  : savedTo.kind === 'file'
-                    ? 'Data stays in a file on this computer. No accounts, uploads, or AI analysis.'
-                    : 'Data stays in this browser. No accounts, uploads, or AI analysis.'}
-              </span>
-            </div>
+            {(hosted || localSharing) && (
+              <button className="text-button" onClick={() => setModal('join')}>
+                <MessageSquare size={16} />
+                {hosted ? 'Open a shared board' : 'Join a local board'}
+              </button>
+            )}
+            <p className="welcome-privacy">
+              {hosted
+                ? 'New projects are saved in this browser. You can share a project with other accounts on this workspace.'
+                : savedTo.kind === 'file'
+                  ? 'This workspace saves projects to a file on your computer.'
+                  : 'This workspace saves projects in this browser. Export a backup before clearing site data.'}
+            </p>
+            <SealHello start={() => void startDemo()} />
           </div>
         </main>
       ) : (
@@ -1059,7 +1061,6 @@ export default function App() {
             <div className="project-bar">
               <span className="project-crumb">
                 <span className="project-crumb-name">{project.name}</span>
-                {project.synthetic && <span className="demo-badge">Synthetic demo</span>}
                 <button
                   className="icon-button"
                   aria-label="Rename project"
@@ -1159,12 +1160,7 @@ export default function App() {
             <div className="sr-only" role="status" aria-live="polite">
               {notice}
             </div>
-            {project.synthetic && (
-              <div className="synthetic-note">
-                <span className="demo-dot" />
-                Synthetic demo project. All transcripts are fictional.
-              </div>
-            )}
+            {project.synthetic && <p className="synthetic-note">This project uses fictional interviews.</p>}
             {tips.current && !tutorial && <Tip tip={tips.current} dismiss={tips.dismiss} turnOff={tips.turnOff} />}
             {view === 'board' && (
               <QuoteBoard
