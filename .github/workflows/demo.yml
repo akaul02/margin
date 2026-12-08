@@ -22,8 +22,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
       - run: npm run build -- --base=./
+      - run: npm test
       - name: Check the production workspace in Chrome
         env:
           MARGIN_TEST_PRODUCTION: '1'

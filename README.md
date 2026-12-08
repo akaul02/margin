@@ -57,12 +57,11 @@ The default data folder is `~/Library/Application Support/Margin` on macOS, `~/.
 ## Development
 
 ```sh
-npm run typecheck
-npm test
 npm run build
+npm test
 ```
 
-The [Playwright tests](tests/browser) run against temporary workspaces and require Google Chrome. Use `npm run test:browser` for the local server or `MARGIN_TEST_PRODUCTION=1 npm run test:browser` after a production build. `npm run test:hosted:browser` exercises team sharing with simulated sign-in.
+The build type-checks the app and produces the files used by the preview-server tests. The [Playwright tests](tests/browser) run against temporary workspaces and require Google Chrome. Use `npm run test:browser` for the local server or `MARGIN_TEST_PRODUCTION=1 npm run test:browser` after a production build. `npm run test:hosted:browser` exercises team sharing with simulated sign-in.
 
 | If you’re changing… | Start here |
 | --- | --- |
