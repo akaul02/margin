@@ -1802,32 +1802,7 @@ export default function App() {
       )}
       {modal === 'help' && (
         <Dialog title="How Margin works" close={() => setModal(null)}>
-          <ol className="help-steps">
-            <li>
-              <strong>Import a transcript.</strong> Paste text or pick a .txt file.
-            </li>
-            <li>
-              <strong>Pull out quotes.</strong> Highlight a participant’s words, then press a group’s number key.
-            </li>
-            <li>
-              <strong>Sort the board.</strong> Drag cards between groups.
-            </li>
-            <li>
-              <strong>Write memos.</strong> Your notes on what the groups add up to.
-            </li>
-          </ol>
-          <p className="small muted">
-            {hosted
-              ? 'Projects save in this browser. Shared projects also save to your lab workspace, visible only to people you invite.'
-              : savedTo.kind === 'file'
-                ? `Project changes save automatically to ${savedTo.path} on this computer. Use Save backup to keep a separate copy.`
-                : 'Project changes save automatically in this browser. Clearing site data removes them. Use Save backup to keep a separate copy.'}
-          </p>
-          <p className="small muted">
-            Notes and memo drafts are kept separately in this browser’s Draft recovery until you save them to the project. Clearing browser
-            data removes these drafts even when your projects are saved in a file. Backups move saved work between devices; local saving
-            does not sync devices.
-          </p>
+          <p>Try moving a quote from a fictional interview onto the board.</p>
           <div className="dialog-actions tutorial-actions">
             <button
               className="primary"
@@ -1843,6 +1818,17 @@ export default function App() {
               Take the tutorial
             </button>
           </div>
+          <details className="help-storage">
+            <summary>Where is my work saved?</summary>
+            <p>
+              {hosted
+                ? 'Projects save in this browser. Shared boards also save to your team’s workspace.'
+                : savedTo.kind === 'file'
+                  ? `Projects save to ${savedTo.path} on this computer.`
+                  : 'Projects save in this browser. Download a backup before clearing site data.'}
+            </p>
+            <p>Unfinished notes and memos stay in this browser. Save drafts to the project to include them in a backup.</p>
+          </details>
         </Dialog>
       )}
       {modal === 'roles' && transcript && project && (

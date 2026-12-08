@@ -1093,8 +1093,19 @@ dialog::backdrop {
   padding-top: 19px;
   border-top: 1px solid var(--line);
 }
-.tutorial-actions {
-  border-top: 0;
+.dialog-actions.tutorial-actions {
+  justify-content: flex-start;
+  margin: 16px 0 18px;
+  padding: 0;
+  border: 0;
+}
+.help-storage summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.help-storage p {
+  margin: 8px 0;
+  line-height: 1.5;
 }
 .wrap {
   flex-wrap: wrap;
@@ -1235,22 +1246,6 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: 9px;
-}
-.help-steps {
-  padding-left: 21px;
-  font-size: 15px;
-}
-.help-steps li {
-  padding-left: 9px;
-  margin-bottom: 18px;
-}
-.help-steps strong {
-  font-weight: 550;
-}
-.help-steps p {
-  font-size: 14px;
-  color: var(--muted);
-  margin-top: 5px;
 }
 .passage-selector {
   font: 17px/1.85 var(--font-body);
@@ -3476,10 +3471,6 @@ button.danger:hover {
   min-height: 0;
   padding: 0;
 }
-.help-steps li {
-  font-size: 16px;
-  margin-bottom: 10px;
-}
 .save-state {
   margin-right: 8px;
 }
@@ -4305,7 +4296,7 @@ body {
   }
 }
 
-/* The guide uses the same artwork as the wordmark. Both stay in normal layout. */
+/* The tour seal lands beside the current step. */
 .seal-art {
   display: block;
   background: url('./assets/ceal-still.png') center / contain no-repeat;
@@ -4317,8 +4308,10 @@ body {
 }
 .margin-coach .tour-seal {
   display: inline-block;
-  width: 40px;
-  height: 40px;
+  width: 52px;
+  height: 52px;
+  position: relative;
+  pointer-events: none !important;
   vertical-align: middle;
   margin-right: 8px;
 }

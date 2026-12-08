@@ -3,14 +3,35 @@ import { driver, type Driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 
 const steps = [
-  ['[data-nav="read"]', 'Open the interview', 'Start with what the participant said about visiting the library.', 'Open transcripts'],
-  ['.turn.participant', 'Choose a passage', 'Drag across the words you want to keep, or use the first sentence.', 'Select first sentence'],
-  ['.file-list', 'File the quote', 'Put the selected words in Ungrouped. You can decide where they belong later.', 'Add to Ungrouped'],
+  ['[data-nav="read"]', 'Open the interview', 'Read about a visit to the library.', 'Open transcripts'],
+  ['.turn.participant', 'Choose a passage', 'Drag across a sentence, or use the button below.', 'Select first sentence'],
+  ['.file-list', 'File the quote', 'Keep the passage in Ungrouped for now.', 'Add to Ungrouped'],
   ['[data-nav="board"]', 'Find your sticky note', 'Open the board to see the passage you just saved.', 'Open board'],
-  ['[data-tour="new-group"]', 'Name a group', 'Give the quote a place on the wall. You can change the name later.', 'New group'],
-  ['.board-wall', 'Move your quote', 'Drag the sticky note into your group, or choose its destination with Move quote.', 'Move quote'],
+  ['[data-tour="new-group"]', 'Name a group', 'What would you call this group?', 'New group'],
+  ['.board-wall', 'Move your quote', 'Drag the sticky into your group, or use Move quote.', 'Move quote'],
   ['.sticky-card', 'Return to the interview', 'Source & notes on the sticky opens the original passage.', 'Finish'],
 ] as const;
+
+// Animate the artwork itself between two viewport positions. The title keeps its space
+// throughout so the instructions and controls remain still and clickable.
+function hopToStep(seal: HTMLElement, from: DOMRect | undefined) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const to = seal.getBoundingClientRect();
+  const insetX = Math.max(0, document.documentElement.clientWidth - to.width);
+  const insetY = Math.max(0, window.innerHeight - to.height);
+  const x = Math.min(insetX, Math.max(0, from?.left ?? to.left)) - to.left;
+  const y = Math.min(insetY, Math.max(0, from?.top ?? to.top)) - to.top;
+  const middleY = Math.max(-to.top, y / 2 - 36);
+  seal.animate(
+    [
+      { transform: `translate(${x}px, ${y}px)` },
+      { transform: `translate(${x / 2}px, ${middleY}px)`, offset: 0.46 },
+      { transform: 'translate(0, 0) scale(1.06, .94)', offset: 0.88 },
+      { transform: 'none' },
+    ],
+    { duration: 660, easing: 'ease-in-out', id: 'margin-seal-hop' },
+  );
+}
 
 type Tutorial = {
   view: string;
@@ -36,6 +57,9 @@ export function useTutorial(active: boolean, current: Tutorial) {
     if (!active) return;
     initialGroups.current = latest.current.groups;
     const card = () => document.querySelector<HTMLElement>(`[data-quote-id="${CSS.escape(latest.current.quoteId)}"]`);
+    let anchor: HTMLElement | null = null;
+    let origin = document.querySelector('.brand-seal')?.getBoundingClientRect();
+    let arrival = 0;
     const drv = driver({
       animate: false,
       showProgress: true,
@@ -51,11 +75,20 @@ export function useTutorial(active: boolean, current: Tutorial) {
         element: index === 6 ? () => card() ?? document.querySelector('.board-wall') ?? document.body : selector,
         popover: { title, description, nextBtnText: label, doneBtnText: label },
       })),
+      onDeselected: () => {
+        if (anchor?.isConnected) origin = anchor.getBoundingClientRect();
+        cancelAnimationFrame(arrival);
+      },
       onPopoverRender: (popover, { index }) => {
         const seal = document.createElement('span');
         seal.className = 'tour-seal seal-art';
         seal.setAttribute('aria-hidden', 'true');
         popover.title.prepend(seal);
+        anchor = seal;
+        // Driver positions its popover after this callback.
+        arrival = requestAnimationFrame(() => {
+          if (seal.isConnected) hopToStep(seal, origin);
+        });
         popover.closeButton.setAttribute('aria-label', 'Skip tutorial');
         if (index === 5) {
           const motion = document.createElement('span');
@@ -97,6 +130,7 @@ export function useTutorial(active: boolean, current: Tutorial) {
     tour.current = drv;
     drv.drive();
     return () => {
+      cancelAnimationFrame(arrival);
       tour.current = null;
       drv.destroy();
     };
