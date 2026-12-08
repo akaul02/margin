@@ -7,13 +7,14 @@
 <p align="center">
   A quote board for qualitative interview analysis.
   <br>
-  <a href="https://ceal-margin.vercel.app"><b>Try the demo</b></a> · <a href="docs/HOSTING.md">Host it for your lab</a>
+  <a href="https://ceal-margin.vercel.app"><b>Try the demo</b></a><br>
+  <a href="docs/HOSTING.md">Host it for your lab</a>
 </p>
 
 ![The Margin board: each group is a column of sticky notes, with a map of every group on top](docs/images/board.png)
 <p align="center"><sub>A board built from fictional interviews.</sub></p>
 
-Margin is for reading interviews closely and sorting what participants said. Quotes keep the participant's exact words and their place in the transcript. Grouping, notes and memos stay with the researcher: there is no automated coding and no AI.
+Margin is an open-source sticky-note board for interview research. Highlight a participant’s words to make a card, then group quotes and write notes with your collaborators. Each quote links back to its transcript. Margin uses no AI to code interviews.
 
 <table>
   <tr>
@@ -34,6 +35,12 @@ Margin is for reading interviews closely and sorting what participants said. Quo
 - **Undo and History.** Undo steps back through your recent changes. History keeps up to 20 restore points per project.
 - **Export.** A lossless project backup (JSON), and CSV files for quotes and codes, the codebook, themes, the board and quote notes.
 - **Display.** Light, dark or system theme and adjustable text size. Filing, moving and the tour all work from the keyboard.
+
+## Optional browser assistant skill
+
+If you already use a browser assistant, the [Margin board skill](.agents/skills/margin-board/SKILL.md) teaches it the board controls. For example, ask it to move a selected quote into a group you name and attach your note. In Codex, open this repository and invoke `$margin-board` with the Margin tab available to your browser tool. Other compatible assistants can load the skill folder.
+
+Your assistant may receive transcript text visible in the browser, including when Margin runs locally. Use it with study data only if your protocol permits that assistant to process it. The demo includes a fictional practice interview.
 
 ## Run it locally
 
