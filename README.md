@@ -4,9 +4,9 @@ A board for sorting interview quotes with collaborators. Highlight a participant
 
 [Open Margin](https://ceal-margin.vercel.app) and choose **Try a practice interview** to file your first quote.
 
-![Fictional interview quotes grouped on the Margin board, with the evening bus quote open beside its original interview.](docs/images/board.png)
+![Eight quotes from two fictional interviews. The selected quote about the evening bus opens its interview below the board.](docs/images/board.png)
 
-[Edit the figure in Figma](https://www.figma.com/design/t0EocCVwrmOmfO6rC8VTE4?node-id=2-2) · [SVG](docs/images/board.svg)
+[Try the interactive board](https://akaul02.github.io/projects/4_margin/) · [Edit the figure in Figma](https://www.figma.com/design/t0EocCVwrmOmfO6rC8VTE4?node-id=2-2) · [SVG](docs/images/board.svg)
 
 ## Find a passage with your browser assistant
 

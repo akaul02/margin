@@ -1,64 +1,78 @@
-<svg width="976" height="534" viewBox="0 0 976 534" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="768" height="728" viewBox="0 0 768 728" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="Quote board and transcript">
-<rect width="976" height="534" fill="#F3F4F6"/>
-<text id="Board heading" fill="#152033" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="28" font-weight="bold" letter-spacing="0em"><tspan x="24" y="108.548">Everyday places</tspan></text>
+<rect width="768" height="728" fill="#F3F4F6"/>
+<text id="Board heading" fill="#152033" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="26" font-weight="bold" letter-spacing="0em"><tspan x="20" y="97.866">Everyday places</tspan></text>
 <g id="Feeling known">
-<rect id="Group label" x="24" y="138" width="271" height="42" rx="4" fill="#003383"/>
-<text id="Group name" fill="white" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="21" font-weight="bold" letter-spacing="0em"><tspan x="37" y="164.661">Feeling known</tspan></text>
-<g id="P01 quote">
-<rect x="24" y="217" width="271" height="126" rx="2" fill="#FFF2A6"/>
-<text id="Participant" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="40" y="327.774">P01</tspan></text>
-<text id="Quote" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" letter-spacing="0em"><tspan x="40" y="248.045">The person at the front </tspan><tspan x="40" y="273.045">desk recognized me.</tspan></text>
+<rect id="Group label" x="20" y="117" width="356" height="38" rx="4" fill="#003383"/>
+<text id="Group name" fill="white" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="20" font-weight="bold" letter-spacing="0em"><tspan x="32" y="141.82">Feeling known</tspan></text>
+<g id="P01 &#194;&#183; The person at the front desk recogn">
+<rect x="20" y="163" width="356" height="78" rx="2" fill="#FFF2A6"/>
+<text id="Participant" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="33" y="232.774">P01</tspan></text>
+<text id="Quote" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="33" y="188.682">The person at the front desk recognized </tspan><tspan x="33" y="211.682">me.</tspan></text>
 </g>
-<g id="P02 quote">
-<rect x="24" y="351" width="271" height="126" rx="2" fill="#FFF2A6"/>
-<text id="Participant_2" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="40" y="461.774">P02</tspan></text>
-<text id="Quote_2" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" letter-spacing="0em"><tspan x="40" y="382.045">Eventually someone asked </tspan><tspan x="40" y="407.045">me to help water.</tspan></text>
+<g id="P01 &#194;&#183; They asked if I had finished the bo">
+<rect x="20" y="248" width="356" height="78" rx="2" fill="#FFF2A6"/>
+<text id="Participant_2" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="33" y="317.774">P01</tspan></text>
+<text id="Quote_2" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="33" y="273.682">They asked if I had finished the book </tspan><tspan x="33" y="296.682">from last week.</tspan></text>
 </g>
-<text id="Group size" fill="#4D5763" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="26" y="200.774">2 quotes</tspan></text>
+<g id="P02 &#194;&#183; A neighbor invited me when I moved ">
+<rect x="20" y="333" width="356" height="78" rx="2" fill="#FFF2A6"/>
+<text id="Participant_3" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="33" y="402.774">P02</tspan></text>
+<text id="Quote_3" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="33" y="358.682">A neighbor invited me when I moved in.</tspan></text>
+</g>
+<g id="P02 &#194;&#183; Eventually someone asked me to help">
+<rect x="20" y="418" width="356" height="78" rx="2" fill="#FFF2A6"/>
+<text id="Participant_4" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="33" y="487.774">P02</tspan></text>
+<text id="Quote_4" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="33" y="443.682">Eventually someone asked me to help </tspan><tspan x="33" y="466.682">water.</tspan></text>
+</g>
 </g>
 <g id="Getting there">
-<rect id="Group label_2" x="317" y="138" width="271" height="42" rx="4" fill="#003383"/>
-<text id="Group name_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="21" font-weight="bold" letter-spacing="0em"><tspan x="330" y="164.661">Getting there</tspan></text>
-<g id="P01 quote_2">
-<rect x="318" y="218" width="269" height="124" rx="1" fill="#FFD3DF"/>
-<rect x="318" y="218" width="269" height="124" rx="1" stroke="#003383" stroke-width="2"/>
-<text id="Participant_3" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="333" y="327.774">P01</tspan></text>
-<text id="Quote_3" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" letter-spacing="0em"><tspan x="333" y="248.045">The bus only comes once </tspan><tspan x="333" y="273.045">an hour in the evening.</tspan></text>
+<rect id="Group label_2" x="392" y="117" width="356" height="38" rx="4" fill="#003383"/>
+<text id="Group name_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="20" font-weight="bold" letter-spacing="0em"><tspan x="404" y="141.82">Getting there</tspan></text>
+<g id="P01 &#194;&#183; The bus only comes once an hour in ">
+<rect x="393" y="164" width="354" height="76" rx="1" fill="#FFD3DF"/>
+<rect x="393" y="164" width="354" height="76" rx="1" stroke="#003383" stroke-width="2"/>
+<text id="Participant_5" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="405" y="232.774">P01</tspan></text>
+<text id="Quote_5" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="405" y="188.682">The bus only comes once an hour in the </tspan><tspan x="405" y="211.682">evening.</tspan></text>
 </g>
-<g id="P02 quote_2">
-<rect x="317" y="351" width="271" height="126" rx="2" fill="#FFD3DF"/>
-<text id="Participant_4" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="333" y="461.774">P02</tspan></text>
-<text id="Quote_4" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" letter-spacing="0em"><tspan x="333" y="382.045">The gate is sometimes </tspan><tspan x="333" y="407.045">locked when the sign says </tspan><tspan x="333" y="432.045">it should be open.</tspan></text>
+<g id="P02 &#194;&#183; The gate is sometimes locked when t">
+<rect x="392" y="248" width="356" height="78" rx="2" fill="#FFD3DF"/>
+<text id="Participant_6" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="405" y="317.774">P02</tspan></text>
+<text id="Quote_6" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="405" y="273.682">The gate is sometimes locked when the </tspan><tspan x="405" y="296.682">sign says it should be open.</tspan></text>
 </g>
-<text id="Group size_2" fill="#4D5763" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="319" y="200.774">2 quotes</tspan></text>
+<g id="P01 &#194;&#183; Sometimes I leave early just so I d">
+<rect x="392" y="333" width="356" height="78" rx="2" fill="#FFD3DF"/>
+<text id="Participant_7" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="405" y="402.774">P01</tspan></text>
+<text id="Quote_7" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="405" y="358.682">Sometimes I leave early just so I do not </tspan><tspan x="405" y="381.682">miss it.</tspan></text>
+</g>
+<g id="P02 &#194;&#183; It is a long walk with all my tools">
+<rect x="392" y="418" width="356" height="78" rx="2" fill="#FFD3DF"/>
+<text id="Participant_8" fill="#26364D" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="405" y="487.774">P02</tspan></text>
+<text id="Quote_8" fill="#192536" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="405" y="443.682">It is a long walk with all my tools.</tspan></text>
+</g>
 </g>
 <g id="Source and notes">
-<rect id="Panel" x="615.5" y="84.5" width="336" height="421" rx="9.5" fill="white" stroke="#C4C9D4"/>
-<text id="Title" fill="#182430" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="23" font-weight="bold" letter-spacing="0em"><tspan x="637" y="130.843">Source &#38; notes</tspan></text>
-<text id="Interviewer label" fill="#24394A" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="15" font-weight="bold" letter-spacing="0em"><tspan x="637" y="165.115">Interviewer</tspan></text>
-<text id="Question" fill="#465268" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="637" y="190.682">Was there anything that made the </tspan><tspan x="637" y="215.682">visit difficult?</tspan></text>
-<rect id="Selected passage" x="633" y="258" width="301" height="56" rx="3" fill="#FFF2A6"/>
-<text id="Selected quote" fill="#172330" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" font-weight="500" letter-spacing="0em"><tspan x="637" y="279.682">The bus only comes once an hour </tspan><tspan x="637" y="304.682">in the evening.</tspan></text>
-<text id="Surrounding conversation" fill="#24394A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="17" letter-spacing="0em"><tspan x="637" y="351.682">I kept checking the time instead of </tspan><tspan x="637" y="376.682">settling into what I was reading. </tspan><tspan x="637" y="401.682">Sometimes I leave early just so I </tspan><tspan x="637" y="426.682">do not miss it.</tspan></text>
-<text id="Transcript link" fill="#003383" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="637" y="474.956">View in transcript</tspan></text>
-<text id="Participant label" fill="#24394A" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="15" font-weight="bold" letter-spacing="0em"><tspan x="637" y="248.115">P01</tspan></text>
+<rect id="Panel" x="20.5" y="514.5" width="727" height="193" rx="9.5" fill="white" stroke="#C4C9D4"/>
+<text id="Title" fill="#182430" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="20" font-weight="bold" letter-spacing="0em"><tspan x="35" y="545.82">Source &#38; notes</tspan></text>
+<text id="Interviewer label" fill="#24394A" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="15" font-weight="bold" letter-spacing="0em"><tspan x="35" y="594.115">Interviewer</tspan></text>
+<text id="Question" fill="#465268" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="131" y="596.318">Was there anything that made the visit difficult?</tspan></text>
+<rect id="Selected passage" x="76" y="613" width="395" height="25" rx="3" fill="#FFF2A6"/>
+<text id="Selected quote" fill="#172330" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0em"><tspan x="80" y="632.318">The bus only comes once an hour in the evening.</tspan></text>
+<text id="Surrounding conversation" fill="#24394A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="35" y="666.318">I kept checking the time instead of settling into what I was reading. Sometimes I leave </tspan><tspan x="35" y="691.318">early just so I do not miss it.</tspan></text>
+<text id="Transcript link" fill="#003383" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="15" font-weight="bold" letter-spacing="0em"><tspan x="35" y="571.115">Library interview</tspan></text>
+<text id="Participant label" fill="#24394A" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="15" font-weight="bold" letter-spacing="0em"><tspan x="35" y="631.115">P01</tspan></text>
 </g>
 <g id="Margin navigation">
-<rect width="976" height="62" fill="#003383"/>
-<rect id="Seal in blue scarf" x="23" y="5" width="45" height="52" fill="url(#pattern0_2_2)"/>
-<text id="Wordmark" fill="white" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="32" font-weight="bold" letter-spacing="0em"><tspan x="76" y="41.912">Margin</tspan></text>
-<text id="Transcripts" fill="#DEE8FF" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="19" font-weight="500" letter-spacing="0em"><tspan x="242" y="37.979">Transcripts</tspan></text>
-<text id="Board" fill="white" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="19" font-weight="bold" letter-spacing="0em"><tspan x="367" y="37.979">Board</tspan></text>
-<rect id="Selected board tab" x="366" y="49" width="53" height="3" fill="white"/>
-<text id="Memos" fill="#DEE8FF" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="19" font-weight="500" letter-spacing="0em"><tspan x="462" y="37.979">Memos</tspan></text>
-<text id="Codes" fill="#DEE8FF" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="19" font-weight="500" letter-spacing="0em"><tspan x="560" y="37.979">Codes</tspan></text>
+<rect width="768" height="55" fill="#003383"/>
+<rect id="Seal in blue scarf" x="17" y="5" width="37" height="44" fill="url(#pattern0_2_2)"/>
+<text id="Wordmark" fill="white" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="25" font-weight="bold" letter-spacing="0em"><tspan x="62" y="35.025">Margin</tspan></text>
+<text id="Board" fill="white" style="white-space: pre" xml:space="preserve" font-family="DM Sans" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="682" y="33.638">Board</tspan></text>
 </g>
 </g>
 <defs>
 <pattern id="pattern0_2_2" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_2_2" transform="matrix(1 0 0 0.865385 0 0.0673077)"/>
+<use xlink:href="#image0_2_2" transform="scale(0.0135135 0.0113636)"/>
 </pattern>
-<image id="image0_2_2" preserveAspectRatio="none" xlink:href="data:image/png;base64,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"/>
+<image id="image0_2_2" width="74" height="88" preserveAspectRatio="none" xlink:href="data:image/png;base64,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"/>
 </defs>
 </svg>
