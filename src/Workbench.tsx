@@ -2,6 +2,7 @@ import { useWorkspaceServices } from './WorkspaceContext';
 import { useEffect, useState } from 'react';
 import { useDurableDraft } from './drafts';
 import { DraftStatus } from './DraftRecovery';
+import { plural } from './format';
 import { equal } from '../shared/operations.mjs';
 import { ArrowDownToLine, ArrowRight, BookOpen, Columns2, GitBranch, History, Plus, Quote as QuoteIcon, Table2 } from 'lucide-react';
 import { CodeDot, Dialog, Empty, ErrorBox, Field } from './ui';
@@ -613,7 +614,7 @@ function Coverage({ project: p, jump, newCode }: { project: Project; jump: (q: Q
                       <td key={c.id}>
                         <button
                           className={r.counts[c.id] ? 'has-quotes' : ''}
-                          aria-label={`${r.transcript}, ${r.speaker}, ${c.name}: ${r.counts[c.id]} quotes`}
+                          aria-label={`${r.transcript}, ${r.speaker}, ${c.name}: ${plural(r.counts[c.id], 'quote')}`}
                           onClick={() => setCell({ transcriptId: r.transcriptId, speaker: r.speaker, codeId: c.id })}
                         >
                           {r.counts[c.id]}
