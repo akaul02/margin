@@ -6,7 +6,7 @@ Margin is a shared board for sorting interview quotes. Highlight a participant�
 
 ![The quote “The bus only comes once an hour in the evening” on the board and in the participant’s answer about visiting the library](docs/images/board.png)
 
-These fictional interviews show how a card keeps its link to the surrounding conversation. [Editable figure (SVG)](docs/images/board.svg)
+In this fictional interview, the evening bus explains why the participant kept checking the time. [Edit the figure in Figma](https://www.figma.com/design/t0EocCVwrmOmfO6rC8VTE4?node-id=2-2) or [download the SVG](docs/images/board.svg).
 
 ## Working with an interview
 
