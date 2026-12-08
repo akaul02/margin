@@ -13,6 +13,14 @@ Margin already commits project changes automatically. A second manual-save mecha
 | Another device or disk failure | No automatic transfer or protection from disk loss; use backups kept somewhere you trust | No automatic transfer; use backups |
 | Two tabs edit the same workspace | Expected-revision check rejects the stale write | Expected-revision check rejects the stale write |
 
+For a spreadsheet, choose **Export → Board CSV**. Each row contains the quote, group, speaker and interview. **Detailed board export** also includes IDs and transcript offsets.
+
+## Running the local app
+
+Leave the terminal running while you work. To reopen the local app, run `npm run open` from a second terminal in the same checkout. For the production preview, use `npm run build` and `npm run preview -- --open`, then `npm run open -- --preview` to reopen it. Keep any custom `MARGIN_PORT` and storage settings the same.
+
+SQLite files default to `~/Library/Application Support/Margin` on macOS, `~/.local/share/margin` on Linux, and `%APPDATA%\Margin` on Windows. Use `MARGIN_DATA_DIR` to choose a folder. The file is unencrypted. Set `MARGIN_STORAGE=browser` for browser-only storage. Each demo address has its own browser storage. Use a backup to move saved work between them.
+
 ## Writing before Done / Save
 
 Memo, card-note, code, group, theme, comparison, and now inline board-note editors store recoverable writing drafts in **this browser's localStorage**. Drafts use separate generation keys, so recovering one generation does not remove later typing. Drafts are not in SQLite, not synchronized between browsers or devices, and are removed by browser-data clearing. Storage denial or quota failure leaves the current text visible and offers a download; save it or copy it before closing.

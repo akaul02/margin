@@ -411,7 +411,13 @@ export function QuoteBoard({
             if (c.note && !(e.target as HTMLElement).closest('button')) toggleAbout(c.id);
           }}
         >
-          <h2 className="group-title">{c.name}</h2>
+          <div className="group-heading">
+            <h2 className="group-title">{c.name}</h2>
+            <p className="group-meta">
+              {plural(c.quoteIds.length, 'quote')}
+              {c.noteIds.length > 0 && ` · ${plural(c.noteIds.length, 'note')}`}
+            </p>
+          </div>
           {(c.note || c.id !== UNGROUPED) && (
             <div className="group-actions">
               {c.note && (
@@ -445,11 +451,6 @@ export function QuoteBoard({
             ))}
           </div>
         )}
-        <p className="group-meta">
-          <span className="group-count">{c.quoteIds.length}</span>
-          {c.quoteIds.length === 1 ? ' quote' : ' quotes'}
-          {c.noteIds.length > 0 && ` · ${plural(c.noteIds.length, 'note')}`}
-        </p>
         {c.id !== UNGROUPED && !adding && (
           <button className="add-note" aria-label={`Add note to ${c.name}`} onClick={() => setWriting({ group: c.id })}>
             <Plus size={17} aria-hidden="true" />
