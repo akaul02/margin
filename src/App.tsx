@@ -1792,7 +1792,7 @@ export default function App() {
             data removes these drafts even when your projects are saved in a file. Backups move saved work between devices; local saving
             does not sync devices.
           </p>
-          <div className="dialog-actions">
+          <div className="dialog-actions tutorial-actions">
             <button
               className="primary"
               onClick={() => {
