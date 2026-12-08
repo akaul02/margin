@@ -26,7 +26,7 @@ async function backup(page: Page) {
   await page.getByRole('button', { name: 'Export', exact: true }).click();
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByRole('button', { name: 'Project backup Lossless' }).click(),
+    page.getByRole('button', { name: /^Project backup\b/ }).click(),
   ]);
   const file = await download.path();
   const raw = await readFile(file!, 'utf8');

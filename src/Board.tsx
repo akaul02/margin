@@ -1,5 +1,7 @@
-import { useWorkspaceServices } from './WorkspaceContext';
-import { HostedHandoffDialog, HostedJoinDialog } from './HostedSharing';
+import { readPref, writePref, rememberedName } from './boardPreferences';
+import { plural } from './format';
+import { HandoffDialog, type CollaborationControls } from './dialogs/BoardSharingDialogs';
+import { QuoteNotesDialog } from './dialogs/QuoteNotesDialog';
 import {
   Fragment,
   useEffect,
@@ -14,44 +16,26 @@ import {
 import { useDurableDraft } from './drafts';
 import { DraftStatus } from './DraftRecovery';
 import { equal } from '../shared/operations.mjs';
-import {
-  ArrowDownToLine,
-  ArrowLeft,
-  ArrowRight,
-  List as ListIcon,
-  FolderInput,
-  MessageSquare,
-  Pencil,
-  Plus,
-  Trash2,
-  UsersRound,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, List as ListIcon, MessageSquare, Pencil, Plus, Trash2, UsersRound } from 'lucide-react';
 import {
   addBoardNote,
-  boardCSV,
-  commentsCSV,
-  download,
   editBoardNote,
-  exportProject,
   MAX_NOTE,
   moveBoardNote,
   moveCard,
   moveGroup,
   removeBoardNote,
-  removeQuote,
   now,
   required,
   uid,
-  type BoardComment,
   type BoardGroup,
   type BoardNote,
   type Project,
   type Quote,
 } from './model';
-import { sharingAvailable, type SharedConnection } from './collaboration';
 import { Dialog, Empty, ErrorBox, Field } from './ui';
-import { Evidence, type Change } from './Workbench';
-export type CollaborationControls = { connection?: SharedConnection; create: () => Promise<void>; join: (id: string) => Promise<void> };
+import type { Change } from './Workbench';
+
 /** Titles written as "Section · Name" are grouped under their section in the jump bar. */
 export const splitTitle = (title: string) => {
   const m = title.match(/^([^·]{1,20}) · (.+)$/);
@@ -89,7 +73,6 @@ export function groupPapers(groups: BoardGroup[]) {
 }
 /** "P04 session" reads as just "P04" on a sticky. */
 const participant = (name = '') => name.replace(/\s+session$/i, '');
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const tally = (quotes: number, notes: number) => `${plural(quotes, 'quote')}${notes ? ` · ${plural(notes, 'note')}` : ''}`;
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const UNGROUPED = 'ungrouped';
@@ -121,7 +104,6 @@ export function QuoteBoard({
   error: string;
   collaboration: CollaborationControls;
 }) {
-  const { hosted } = useWorkspaceServices();
   const [group, setGroup] = useState<BoardGroup | 'new' | null>(null),
     [moving, setMoving] = useState<Movable | null>(null),
     [opened, setOpened] = useState<{ quote: Quote; project: Project } | null>(null),
@@ -609,7 +591,7 @@ export function QuoteBoard({
       {group && <GroupDialog group={group} project={p} close={() => setGroup(null)} change={change} error={error} />}
       {moving && <MoveDialog card={moving} project={p} close={() => setMoving(null)} submit={submitMove} error={error} />}
       {active && (
-        <CardDialog
+        <QuoteNotesDialog
           quote={active}
           project={currentQuote ? p : opened!.project}
           close={() => setOpened(null)}
@@ -625,20 +607,17 @@ export function QuoteBoard({
           }
         />
       )}
-      {handoff &&
-        (hosted ? (
-          <HostedHandoffDialog collaboration={collaboration} project={p} close={() => setHandoff(false)} />
-        ) : (
-          <HandoffDialog
-            collaboration={collaboration}
-            project={p}
-            close={() => setHandoff(false)}
-            restore={() => {
-              setHandoff(false);
-              restore();
-            }}
-          />
-        ))}
+      {handoff && (
+        <HandoffDialog
+          collaboration={collaboration}
+          project={p}
+          close={() => setHandoff(false)}
+          restore={() => {
+            setHandoff(false);
+            restore();
+          }}
+        />
+      )}
     </section>
   );
 }
@@ -761,22 +740,6 @@ function NoteDraft({
     </div>
   );
 }
-const readPref = <T,>(key: string, fallback: T, valid: (value: unknown) => value is T): T => {
-  try {
-    const raw = localStorage.getItem(key);
-    const value: unknown = raw ? JSON.parse(raw) : undefined;
-    return valid(value) ? value : fallback;
-  } catch {
-    return fallback;
-  }
-};
-const writePref = (key: string, value: unknown) => {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    /* View preferences only. */
-  }
-};
 export function GroupDialog({
   group,
   project,
@@ -1012,407 +975,4 @@ function MoveDialog({
       </form>
     </Dialog>
   );
-}
-const rememberedName = () => {
-  try {
-    return localStorage.getItem('margin-name') ?? '';
-  } catch {
-    return '';
-  }
-};
-const rememberName = (name: string) => {
-  try {
-    localStorage.setItem('margin-name', name.trim());
-  } catch {
-    /* Convenience only. */
-  }
-};
-function CardDialog({
-  quote: q,
-  project: p,
-  close,
-  change,
-  jump,
-  error,
-}: {
-  quote: Quote;
-  project: Project;
-  close: () => void;
-  change: Change;
-  jump: (q: Quote) => void;
-  error: string;
-}) {
-  const [editing, setEditing] = useState<BoardComment | null>(null),
-    [generation, setGeneration] = useState(0),
-    [busy, setBusy] = useState(false),
-    [unsafe, setUnsafe] = useState(false);
-  function mayLeave() {
-    return (
-      !busy &&
-      (!unsafe || window.confirm('This writing could not be stored. Download or copy it before leaving. Close and lose the unsaved text?'))
-    );
-  }
-  function leave(action: () => void) {
-    if (mayLeave()) action();
-  }
-  function reset() {
-    setEditing(null);
-    setGeneration(n => n + 1);
-  }
-  return (
-    <Dialog wide title="Source & notes" close={() => leave(close)}>
-      <Evidence quote={q} project={p} jump={quote => leave(() => jump(quote))} />
-      <button
-        type="button"
-        className="text-button delete-link"
-        disabled={busy}
-        onClick={async () => {
-          if (!mayLeave()) return;
-          const n = p.comments.filter(c => c.quoteId === q.id).length;
-          if (!window.confirm(`Remove this card${n ? ` and its ${n === 1 ? 'note' : `${n} notes`}` : ''}? Undo brings it back.`)) return;
-          setBusy(true);
-          const ok = await change(next => removeQuote(next, q.id), 'Quote card removed.');
-          setBusy(false);
-          if (ok) close();
-        }}
-      >
-        <Trash2 size={15} />
-        Remove card
-      </button>
-      <section className="card-comments" aria-label="Human notes on this card">
-        <h3>
-          Notes <span>{p.comments.filter(c => c.quoteId === q.id).length}</span>
-        </h3>
-        {p.comments
-          .filter(c => c.quoteId === q.id)
-          .map(c => (
-            <article className="card-comment" key={c.id}>
-              <div>
-                <strong>{c.by}</strong>
-                <small>{new Date(c.updatedAt).toLocaleString()}</small>
-              </div>
-              <p>{c.body}</p>
-              <div className="comment-actions">
-                <button
-                  type="button"
-                  className="text-button"
-                  disabled={busy}
-                  onClick={() =>
-                    leave(() => {
-                      setEditing(c);
-                      setGeneration(n => n + 1);
-                    })
-                  }
-                >
-                  Edit note
-                </button>
-                <button
-                  type="button"
-                  className="text-button"
-                  disabled={busy}
-                  onClick={async () => {
-                    if (!mayLeave()) return;
-                    if (!window.confirm('Remove this note? A restore point will keep the previous version.')) return;
-                    setBusy(true);
-                    try {
-                      if (
-                        await change(next => {
-                          const current = next.comments.find(x => x.id === c.id);
-                          if (!equal(current, c)) throw new Error('This note changed. Review its current version before removing it.');
-                          next.comments = next.comments.filter(x => x.id !== c.id);
-                        }, 'Card note removed.')
-                      ) {
-                        if (editing?.id === c.id) reset();
-                      }
-                    } finally {
-                      setBusy(false);
-                    }
-                  }}
-                >
-                  Remove note
-                </button>
-              </div>
-            </article>
-          ))}
-        <NoteEditor
-          key={`${editing?.id ?? 'new'}:${generation}`}
-          project={p}
-          quote={q}
-          editing={editing}
-          busy={busy}
-          setBusy={setBusy}
-          change={change}
-          reset={reset}
-          unsafe={setUnsafe}
-          error={error}
-        />
-      </section>
-    </Dialog>
-  );
-}
-function NoteEditor({
-  project,
-  quote,
-  editing,
-  busy,
-  setBusy,
-  change,
-  reset,
-  error,
-  unsafe,
-}: {
-  project: Project;
-  quote: Quote;
-  editing: BoardComment | null;
-  unsafe: (value: boolean) => void;
-  busy: boolean;
-  setBusy: (v: boolean) => void;
-  change: Change;
-  reset: () => void;
-  error: string;
-}) {
-  const draft = useDurableDraft(
-    {
-      projectId: project.id,
-      kind: 'note',
-      label: editing ? 'Unfinished card note edit' : 'Unfinished card note',
-      entityId: editing?.id,
-      quoteId: quote.id,
-      base: editing,
-    },
-    { by: editing?.by ?? rememberedName(), body: editing?.body ?? '' },
-  );
-  const { by, body } = draft.value;
-  useEffect(() => {
-    unsafe(!!draft.error && draft.dirty);
-    return () => unsafe(false);
-  }, [draft.error, draft.dirty]);
-  useEffect(() => {
-    const warn = (e: BeforeUnloadEvent) => {
-      if (draft.dirty) {
-        e.preventDefault();
-        e.returnValue = '';
-      }
-    };
-    addEventListener('beforeunload', warn);
-    return () => removeEventListener('beforeunload', warn);
-  }, [draft.dirty]);
-  return (
-    <form
-      onSubmit={async e => {
-        e.preventDefault();
-        if (busy) return;
-        const submitted = { by, body };
-        setBusy(true);
-        try {
-          if (
-            await change(
-              next => {
-                const name = required(by, 'Your name', 80),
-                  date = now();
-                required(body, 'Note', 20_000);
-                if (!next.quotes.some(q => q.id === quote.id))
-                  throw new Error('The quote was removed. Your writing draft is kept for recovery.');
-                if (editing) {
-                  const c = next.comments.find(c => c.id === editing.id);
-                  if (!c || !equal(c, editing))
-                    throw new Error(
-                      'This note changed while you were writing. Your draft is saved; use Draft recovery to keep it as a separate note.',
-                    );
-                  c.by = name;
-                  c.body = body;
-                  c.updatedAt = date;
-                } else
-                  next.comments.push({ id: uid(), quoteId: quote.id, by: name, body, author: 'user', createdAt: date, updatedAt: date });
-              },
-              editing ? 'Card note updated.' : 'Your note was added to this card.',
-            )
-          ) {
-            rememberName(submitted.by);
-            if (draft.clear(submitted)) reset();
-          }
-        } finally {
-          setBusy(false);
-        }
-      }}
-    >
-      <Field label="Your name">
-        <input
-          disabled={busy}
-          required
-          maxLength={80}
-          value={by}
-          onChange={e => draft.update({ by: e.target.value, body })}
-          placeholder="Name or initials"
-        />
-      </Field>
-      <Field label={editing ? 'Edit your note' : 'Your note'}>
-        <textarea
-          disabled={busy}
-          required
-          rows={4}
-          maxLength={20_000}
-          value={body}
-          onChange={e => draft.update({ by, body: e.target.value })}
-          placeholder="Write what you want to discuss…"
-        />
-      </Field>
-      <p className="small muted" role="status">
-        {draft.saved ? 'Writing draft saved on this device. Closing keeps it in Draft recovery.' : ''}
-      </p>
-      <ErrorBox error={draft.error || error} />
-      {draft.error && (
-        <button type="button" onClick={() => download('margin-unsaved-writing.json', draft.raw())}>
-          Download this writing now
-        </button>
-      )}
-      <div className="dialog-actions">
-        {editing && (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              if (!draft.error || window.confirm('This writing could not be stored. Close and lose the unsaved text?')) reset();
-            }}
-          >
-            Close edit · keep draft
-          </button>
-        )}
-        <button className="primary" disabled={busy}>
-          {editing ? 'Save note' : 'Add note'}
-        </button>
-      </div>
-    </form>
-  );
-}
-function HandoffDialog({
-  project: p,
-  close,
-  restore,
-  collaboration,
-}: {
-  project: Project;
-  close: () => void;
-  restore: () => void;
-  collaboration: CollaborationControls;
-}) {
-  const [available, setAvailable] = useState<boolean | null>(null),
-    [busy, setBusy] = useState(false),
-    [error, setError] = useState('');
-  useEffect(() => {
-    sharingAvailable().then(setAvailable);
-  }, []);
-  const name = p.name.replace(/[^a-zA-Z0-9_-]+/g, '-').toLowerCase();
-  return (
-    <Dialog wide title="Work together" close={close}>
-      <section className="share-option">
-        <h3>On this computer</h3>
-        <p>Open Margin in a second browser here and join with the room ID. Saved edits show up in both.</p>
-        {collaboration.connection ? (
-          <Field label="Local room ID">
-            <input readOnly value={collaboration.connection.roomId} onFocus={e => e.target.select()} />
-          </Field>
-        ) : (
-          <button
-            className="primary"
-            disabled={!available || busy}
-            onClick={async () => {
-              setBusy(true);
-              setError('');
-              try {
-                await collaboration.create();
-              } catch (e) {
-                setError((e as Error).message);
-              } finally {
-                setBusy(false);
-              }
-            }}
-          >
-            <UsersRound size={17} />
-            Start local live session
-          </button>
-        )}
-        {available === false && <p className="small muted">Live sessions need Margin's local server running.</p>}
-        <ErrorBox error={error} />
-      </section>
-      <section className="share-option">
-        <h3>Send a copy</h3>
-        <p>
-          Download a copy and send it however your lab shares files. The other person opens it as their own project. Copies don't merge
-          back.
-        </p>
-        <div className="button-row">
-          <button onClick={() => download(`${name}.margin.json`, exportProject(p))}>
-            <ArrowDownToLine size={16} />
-            Download a copy
-          </button>
-          <button onClick={restore}>
-            <FolderInput size={16} />
-            Open a copy
-          </button>
-        </div>
-      </section>
-      <p className="share-csv">
-        Spreadsheets{' '}
-        <button className="text-button" disabled={!p.quotes.length} onClick={() => download(`${name}-board.csv`, boardCSV(p, 'spreadsheet'), 'text/csv;charset=utf-8')}>
-          Board CSV
-        </button>{' '}
-        <button className="text-button" onClick={() => download(`${name}-notes.csv`, commentsCSV(p), 'text/csv;charset=utf-8')}>
-          Notes CSV
-        </button>
-        {!p.quotes.length && <span> File a quote to download the board.</span>}
-      </p>
-    </Dialog>
-  );
-}
-
-function LocalJoinRoomDialog({ join, close }: { join: (id: string) => Promise<void>; close: () => void }) {
-  const [id, setId] = useState(''),
-    [busy, setBusy] = useState(false),
-    [error, setError] = useState('');
-  return (
-    <Dialog title="Join a local board" subtitle="Paste the room ID from the other browser." close={close}>
-      <form
-        onSubmit={async e => {
-          e.preventDefault();
-          if (busy) return;
-          setBusy(true);
-          setError('');
-          try {
-            await join(id);
-            close();
-          } catch (e) {
-            setError((e as Error).message);
-          } finally {
-            setBusy(false);
-          }
-        }}
-      >
-        <Field label="Local room ID">
-          <input
-            required
-            data-autofocus
-            value={id}
-            maxLength={100}
-            onChange={e => setId(e.target.value)}
-            placeholder="Paste the ID from Work together"
-          />
-        </Field>
-        <ErrorBox error={error} />
-        <div className="dialog-actions">
-          <button type="button" onClick={close}>
-            Cancel
-          </button>
-          <button className="primary" disabled={busy}>
-            Join board
-          </button>
-        </div>
-      </form>
-    </Dialog>
-  );
-}
-
-export function JoinRoomDialog(props: { close: () => void; join: (id: string) => Promise<void> }) {
-  const { hosted } = useWorkspaceServices();
-  return hosted ? <HostedJoinDialog {...props} /> : <LocalJoinRoomDialog {...props} />;
 }

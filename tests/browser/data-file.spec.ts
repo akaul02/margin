@@ -88,10 +88,12 @@ test('work saves to the file and survives clearing the browser', async ({ page, 
   expect(savedProjects()).toContain('Saved in the browser before');
 });
 
-test('the export dialog says where the file is', async ({ page }) => {
+test('help identifies the local project file', async ({ page }) => {
   await page.goto(`/#key=${key()}`);
   await page.getByRole('button', { name: 'Help and keyboard guide' }).click();
-  await expect(page.getByText(`Project changes save automatically to ${join(dataDir, 'margin.sqlite')} on this computer.`)).toBeVisible();
+  const help = page.getByRole('dialog', { name: 'How Margin works' });
+  await help.getByText('Where is my work saved?', { exact: true }).click();
+  await expect(help).toContainText(join(dataDir, 'margin.sqlite'));
 });
 
 test('restore points are kept in the file and can be restored', async ({ page }) => {

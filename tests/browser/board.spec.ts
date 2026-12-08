@@ -23,7 +23,7 @@ async function group(page: Page, name: string) {
 }
 async function backup(page: Page) {
   await page.getByRole('button', { name: 'Export', exact: true }).click();
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Project backup Lossless' }).click()]);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /^Project backup\b/ }).click()]);
   const raw = await readFile((await dl.path())!, 'utf8');
   await page.getByRole('button', { name: 'Close dialog' }).click();
   return JSON.parse(raw);

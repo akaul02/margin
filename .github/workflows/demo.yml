@@ -22,7 +22,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build -- --base=./
+      - name: Check the production workspace in Chrome
+        env:
+          MARGIN_TEST_PRODUCTION: '1'
+        run: |
+          npm run test:browser -- data-file.spec.ts
+          npm run test:browser -- --project "browser storage" --grep "two independent browser clients|two tabs cannot silently overwrite|late creation acknowledgement|leaving the shared session in another tab|practice guide files"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

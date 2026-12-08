@@ -1,8 +1,8 @@
 # Margin
 
-Margin is a shared wall of sticky notes for researchers working through interviews. Highlight a participant’s words to make a card. As you move cards between groups, each one keeps its place in the transcript so you can go back to the conversation. You and your collaborators decide what the groups mean. Margin uses no AI to code interviews.
+Margin is a shared board for sorting interview quotes. Highlight a participant’s words to make a sticky note. Move it between groups with your collaborators, then open it to read what the participant said before or after. Margin uses no AI to code interviews.
 
-[Try the demo](https://ceal-margin.vercel.app) with a fictional interview, [run Margin locally](#run-it-locally), or [host it for your team](docs/HOSTING.md).
+[Open the demo](https://ceal-margin.vercel.app) and choose **Try a practice interview** to file your first quote. For your own study, you can [run Margin on your computer](#run-it-locally) or [host a shared workspace](docs/HOSTING.md).
 
 ![The quote “The bus only comes once an hour in the evening” on the board and in the participant’s answer about visiting the library](docs/images/board.png)
 
@@ -25,9 +25,11 @@ Other assistants that support Agent Skills can load the [margin-board folder](.a
 
 ## Run it locally
 
-Requires Node 22.13 or newer.
+Install Node.js 22.13 or newer, then run:
 
 ```sh
+git clone https://github.com/akaul02/margin.git
+cd margin
 npm ci
 npm run dev -- --open
 ```
@@ -56,12 +58,16 @@ The default data folder is `~/Library/Application Support/Margin` on macOS, `~/.
 
 ```sh
 npm run typecheck
-npm run format                                          # Prettier
-npm test                                                # unit tests (Vitest)
-npm run build && MARGIN_TEST_PRODUCTION=1 npm run test:browser   # browser tests (Playwright, with axe checks)
-npm run test:hosted:browser                             # hosted mode: the real migration in PostgreSQL, with simulated sign-in
+npm test
+npm run build
 ```
 
-Margin is built with React, TypeScript and Vite. Each quote keeps its location in the transcript. A board group stores quote IDs, so moving a card keeps its source intact. The [project model](src/model.ts) defines both. The [board](src/Board.tsx) handles card interactions, the [storage adapter](src/storage.ts) saves projects in the browser or through the [SQLite store](server/store.mjs), and [shared operations](shared/operations.mjs) describe edits to a shared board.
+The [Playwright tests](tests/browser) run against temporary workspaces and require Google Chrome. Use `npm run test:browser` for the local server or `MARGIN_TEST_PRODUCTION=1 npm run test:browser` after a production build. `npm run test:hosted:browser` exercises team sharing with simulated sign-in.
+
+| If you’re changing… | Start here |
+| --- | --- |
+| How quotes refer to interviews | The [project model](src/model.ts) stores each quote’s transcript and character offsets. Groups hold quote IDs, so moving a card preserves its source. |
+| What happens on the board | The [board](src/Board.tsx) handles card movement. [Source and notes](src/dialogs/QuoteNotesDialog.tsx) and [sharing dialogs](src/dialogs/BoardSharingDialogs.tsx) live separately. |
+| How an edit is saved or retried | The [workspace session](src/useWorkspaceSession.ts) saves locally through the [storage adapter](src/storage.ts). The [publisher](src/sharedPublisher.ts) sends pending edits and reconciles acknowledgements. Browser and server use the same [edit operations](shared/operations.mjs). |
 
 Related open-source tools: [Taguette](https://www.taguette.org/) and [QualCoder](https://qualcoder.wordpress.com/).

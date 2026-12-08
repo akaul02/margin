@@ -3,7 +3,7 @@ import { UsersRound, ArrowDownToLine } from 'lucide-react';
 import { useWorkspaceServices } from './WorkspaceContext';
 import { Dialog, ErrorBox, Field } from './ui';
 import { download, exportProject, type Project } from './model';
-import type { CollaborationControls } from './Board';
+import type { CollaborationControls } from './dialogs/BoardSharingDialogs';
 
 type Member = { userId: string; role: 'owner' | 'editor' };
 export function HostedHandoffDialog({
