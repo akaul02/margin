@@ -8,13 +8,13 @@ A board for sorting interview quotes with collaborators. Highlight a participant
 
 [Try the interactive board](https://akaul02.github.io/margin-board/) · [Edit the figure in Figma](https://www.figma.com/design/t0EocCVwrmOmfO6rC8VTE4?node-id=2-2) · [SVG](docs/images/board.svg)
 
-## Find a passage with your browser assistant
+## Use Codex with Margin
 
-Remember a few words from an interview? The [Margin board skill](.agents/skills/margin-board/SKILL.md) can find the passage and open the exchange so you can check what prompted it. Open this repo in Codex and connect the browser where Margin is open. Try this in the practice interview:
+Open this repository in Codex and connect the browser tab where you’re using Margin. The [Margin skill](.agents/skills/margin-board/SKILL.md) gives Codex instructions for using the board. Try this in the practice interview:
 
-> $margin-board What was the participant answering when they said “once an hour”? Show me that part of the interview.
+> $margin-board Find “once an hour” and show me what the interviewer asked.
 
-You can also ask it to move a particular quote into a group you name. Your assistant can see interview text in the tab, so use it with study data only if your protocol permits that.
+You can also ask Codex to move that quote into **Getting there**. You choose the group. Codex can read interview text visible in the tab, so check your study protocol before using it with participant data.
 
 ## Run it locally
 
