@@ -6,7 +6,7 @@ A board for sorting interview quotes with collaborators. Highlight a participant
 
 ![Eight quotes from two fictional interviews. The selected quote about the evening bus opens its interview below the board.](docs/images/board.png)
 
-[Try the interactive board](https://akaul02.github.io/margin/) · [Edit the figure in Figma](https://www.figma.com/design/t0EocCVwrmOmfO6rC8VTE4?node-id=2-2) · [SVG](docs/images/board.svg)
+[Try the interactive board](https://akaul02.github.io/margin-board/) · [Edit the figure in Figma](https://www.figma.com/design/t0EocCVwrmOmfO6rC8VTE4?node-id=2-2) · [SVG](docs/images/board.svg)
 
 ## Find a passage with your browser assistant
 
